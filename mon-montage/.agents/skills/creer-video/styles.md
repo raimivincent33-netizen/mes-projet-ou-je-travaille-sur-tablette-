@@ -41,3 +41,14 @@ Pour **Au hasard**, tirer un style avec `random()`. Pour **Mélange**, prendre l
 
 ## Styles inventés
 (Ajouter ici chaque nouveau style créé avec l'utilisateur, avec le même format.)
+
+## 7. Animation 3D (notre style) - skill /animation-3d
+- Fond noir, **une** couleur de marque (tête de lecture, titres, mot clé, logo 3D), une couleur d'accent (ondes, images-clés).
+- Police : Inter Black / ExtraBold ; timecodes en JetBrains Mono.
+- Univers : un logiciel de montage vidéo qui prend vie, puis on plonge dedans en 3D.
+- Scènes au choix et dans l'ordre voulu : `montage`, `tunnel` (+ téléphone + mots qui traversent), `cartes`, `compteur`, `notifications`, `fin` (logo 3D + texte tapé).
+- Transitions : flash blanc, coupe-ciseaux, rembobinage VHS, coupe franche.
+- Rythme : dynamique, accélérations franches, aucune image figée.
+- Réglable sans toucher au code : couleurs, textes, logo (forme ou image), durée totale, format horizontal / vertical / carré.
+- Code prêt : `src/styles/animation-3d/` (exemple : `src/PulseGym.tsx`).
+- Skills : /animation-3d (chef d'orchestre), /table-de-montage, /plongee-dans-ecran, /tunnel-3d, /mots-qui-traversent, /telephone-3d, /texte-clavier, /compteur-qui-grimpe, /pluie-de-notifications, /cartes-qui-se-retournent, /coupe-ciseaux, /rembobinage-vhs, /curseur-qui-clique ; pour inventer un effet : /nouvel-effet.

@@ -6,6 +6,8 @@ import { SpotifyPub } from "./SpotifyPub";
 import { WhatsAppPub } from "./WhatsAppPub";
 import { YouTubePub } from "./YouTubePub";
 import { YouTubeTunnel } from "./YouTubeTunnel";
+import { Animation3D, calculerAnimation3D, THEME_YOUTUBE } from "./styles/animation-3d";
+import { PULSE_GYM } from "./PulseGym";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -104,6 +106,40 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Folder name="Style-Animation-3D">
+        {/* Démo de toutes les scènes du style, avec le thème YouTube */}
+        <Composition
+          id="Animation3D-Demo"
+          component={Animation3D}
+          calculateMetadata={calculerAnimation3D}
+          durationInFrames={60}
+          fps={60}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            theme: THEME_YOUTUBE,
+            format: "horizontal" as const,
+            scenes: [
+              { effet: "montage" as const, duree: 3.5 },
+              { effet: "cartes" as const, duree: 3, transition: "ciseaux" as const },
+              { effet: "compteur" as const, duree: 2.5, transition: "vhs" as const },
+              { effet: "notifications" as const, duree: 2.5 },
+              { effet: "tunnel" as const, duree: 4, transition: "coupe" as const },
+              { effet: "fin" as const, duree: 4 },
+            ],
+          }}
+        />
+        <Composition
+          id="PulseGym"
+          component={Animation3D}
+          calculateMetadata={calculerAnimation3D}
+          durationInFrames={60}
+          fps={60}
+          width={1080}
+          height={1920}
+          defaultProps={PULSE_GYM}
+        />
+      </Folder>
     </>
   );
 };

@@ -12,7 +12,7 @@ Poser seulement les questions dont la réponse manque :
 1. **Sujet** : la marque ou le thème, et le message principal (la phrase de fin).
 2. **Format** : horizontal 16:9 (YouTube), vertical 9:16 (TikTok, Reels, Shorts), carré 1:1.
 3. **Durée** : 10 s, 15 s, 20 s ou 30 s.
-4. **Style** : un style du catalogue (`styles.md`), **Au hasard** (tirer 1 style), **Mélange** (combiner 2 styles), ou **Inventer** (poser 3 questions : couleurs, ambiance, type de mouvements, puis ajouter le nouveau style à `styles.md`).
+4. **Style** : un style du catalogue (`styles.md`) — toujours proposer en premier **Animation 3D (notre style)**, **Au hasard** (tirer 1 style), **Mélange** (combiner 2 styles), ou **Inventer** (poser 3 questions : couleurs, ambiance, type de mouvements, puis ajouter le nouveau style à `styles.md`).
 Ensuite, si besoin : rythme (calme / dynamique / très nerveux), 2D ou 3D, textes imposés, logo à utiliser.
 
 ## Étape 2 - Storyboard (à valider avant de coder)
@@ -26,6 +26,7 @@ Skills de mouvement disponibles :
 - `/preset-lettres-vague-logo` : phrase en vague lettre par lettre, rond qui remplit l'écran.
 - `/stabilisation-mouvement` : contrôle image par image (toujours à la fin de chaque scène).
 - 3D : `@remotion/three` (règles dans `remotion-markup/3d.md`).
+- **Style Animation 3D** (notre style) : suivre /animation-3d. Le storyboard = la liste des scènes (`montage`, `tunnel`, `cartes`, `compteur`, `notifications`, `fin`) et leurs transitions (`flash`, `ciseaux`, `vhs`, `coupe`). On écrit seulement un thème dans `src/<Nom>.tsx`, **sans recopier le code** des effets. Pour un effet qui n'existe pas encore : /nouvel-effet.
 Demander : « On valide ce storyboard ? » (Valider / Modifier).
 
 ## Étape 3 - Aperçu du style
