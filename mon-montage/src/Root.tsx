@@ -3,6 +3,7 @@ import { HelloWorld } from "./HelloWorld";
 import { WhatsAppDemo } from "./WhatsAppDemo";
 import { WhatsApp3D } from "./WhatsApp3D";
 import { SpotifyPub } from "./SpotifyPub";
+import { WhatsAppPub } from "./WhatsAppPub";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -72,6 +73,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="SpotifyPub"
         component={SpotifyPub}
+        durationInFrames={900}
+        fps={60}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="WhatsAppPub"
+        component={WhatsAppPub}
         durationInFrames={900}
         fps={60}
         width={1920}

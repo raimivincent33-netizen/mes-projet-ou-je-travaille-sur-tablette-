@@ -18,3 +18,4 @@ Les skills sont dans `mon-montage/.agents/skills` (liés à `.claude/skills`).
   `/logo-chute-rebond`, `/preset-mot-qui-arrive`, `/mouvement-fluide`, `/stabilisation-mouvement`,
   `/vitesse-fouets`, `/icone-fils-pointilles-vers-le-logo`, `/preset-lettres-vague-logo`.
 - Rendu : `cd mon-montage && npx remotion render SpotifyPub out/pub.mp4`
+- Même style pour WhatsApp : composition `WhatsAppPub` (`mon-montage/src/WhatsAppPub.tsx`).
