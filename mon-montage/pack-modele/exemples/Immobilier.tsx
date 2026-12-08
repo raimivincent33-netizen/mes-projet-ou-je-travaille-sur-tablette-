@@ -1,4 +1,4 @@
-import type { Animation3DProps, Theme } from "./styles/animation-3d";
+import type { Animation3DProps, Theme } from "../styles/animation-3d";
 
 // Exemple : agence immobilière (marque inventée), format horizontal pour YouTube ou un site.
 export const THEME_IMMOBILIER: Theme = {

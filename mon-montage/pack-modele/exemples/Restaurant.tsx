@@ -1,4 +1,4 @@
-import type { Animation3DProps, Theme } from "./styles/animation-3d";
+import type { Animation3DProps, Theme } from "../styles/animation-3d";
 
 // Exemple : restaurant (marque inventée), format carré pour Instagram.
 export const THEME_RESTAURANT: Theme = {

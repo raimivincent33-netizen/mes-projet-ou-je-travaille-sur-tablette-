@@ -20,10 +20,12 @@ cat > "$DEST/skills/animation-3d/historique.md" <<'H'
 H
 cp -r src/styles/animation-3d "$DEST/code/"
 cp src/PulseGym.tsx "$DEST/exemples/SalleDeSport.tsx"
+sed -i 's#"./styles/animation-3d"#"../styles/animation-3d"#' "$DEST/exemples/SalleDeSport.tsx"
 cp pack-modele/exemples/*.tsx "$DEST/exemples/"
-cp pack-modele/LISEZMOI.md "$DEST/"
+cp pack-modele/LISEZMOI.md pack-modele/AGENTS.md pack-modele/installer.sh "$DEST/"
+chmod +x "$DEST/installer.sh"
 # Les skills parlent des fichiers de notre projet : on les adapte au pack.
-sed -i 's#(modèle : `src/PulseGym.tsx`)#(modèles : dossier `exemples/` du pack)#' "$DEST/skills/animation-3d/SKILL.md"
+sed -i 's#(modèle : `src/PulseGym.tsx`)#(modèles : `src/exemples/`)#' "$DEST/skills/animation-3d/SKILL.md"
 sed -i '/composition `Animation3D-Demo`/d' "$DEST/skills/animation-3d/SKILL.md"
 sed -i 's#L.ajouter à la composition `Animation3D-Demo`, faire 3 stills (`npx remotion still Animation3D-Demo#Créer une composition d’essai avec cet effet, faire 3 stills (`npx remotion still <Essai>#' "$DEST/skills/nouvel-effet/SKILL.md"
 # Le pack est autonome : pas de renvoi vers des skills qui n'y sont pas.
