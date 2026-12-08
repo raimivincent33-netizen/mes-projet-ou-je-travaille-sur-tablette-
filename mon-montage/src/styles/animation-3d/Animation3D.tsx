@@ -10,6 +10,7 @@ import { TableDeMontage } from "./TableDeMontage";
 import type { Theme } from "./theme";
 import { CHEVAUCHE, DUREE_TRANSITION, EntreeFlash, Sortie, TypeTransition } from "./Transitions";
 import { Tunnel3D } from "./Tunnel3D";
+import { MotsQuiTraversent } from "./MotsQuiTraversent";
 
 // Le style « Animation 3D » : on choisit les scènes, leur ordre, leur durée et la transition
 // de sortie de chacune. Pour ajouter son propre effet : le coder dans ce dossier, puis
@@ -84,8 +85,12 @@ export const Animation3D: React.FC<Animation3DProps> = (props) => {
         const Effet = EFFETS[p.scene.effet];
         return (
           <Sequence key={p.debut} from={p.debut} durationInFrames={p.len} name={p.scene.effet}>
-            <Sortie type={p.type} duree={p.len} longueur={p.longueur} secondesDebut={p.debut / fps}>
+            <Sortie type={p.type} duree={p.len} longueur={p.longueur} secondesDebut={p.debut / fps} theme={props.theme}>
               <Effet duree={p.len} theme={props.theme} totalSecondes={totalSecondes} options={p.scene.options} />
+              {/* Option libre sur n'importe quelle scène : des mots qui traversent la caméra par-dessus */}
+              {Array.isArray(p.scene.options?.motsParDessus) && (
+                <MotsQuiTraversent mots={p.scene.options.motsParDessus as string[]} debut={p.len * 0.1} fin={p.len * 0.8} couleur={props.theme.couleur} police={props.theme.police} />
+              )}
               {p.entreeFlash && <EntreeFlash longueur={Math.round(0.25 * fps)} />}
             </Sortie>
           </Sequence>

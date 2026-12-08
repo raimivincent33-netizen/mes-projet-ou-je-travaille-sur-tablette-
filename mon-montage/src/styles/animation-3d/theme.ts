@@ -3,6 +3,8 @@
 
 export type Clip = { t: string; a: string; b: string }; // un « clip » = une catégorie (nom + dégradé)
 
+export type Ville = { nom: string; lat: number; lon: number }; // pour la transition globe
+
 export type Logo =
   | {
       type: "forme";
@@ -28,6 +30,7 @@ export type Theme = {
   logo: Logo;
   compteur: { de: number; a: number; suffixe?: string; label: string };
   notifications: { titre: string; texte: string }[];
+  villes?: Ville[]; // transition globe : la 1re ville est le centre, les autres y sont reliées par des arcs
 };
 
 export const THEME_YOUTUBE: Theme = {

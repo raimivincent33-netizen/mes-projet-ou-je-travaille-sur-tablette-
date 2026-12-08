@@ -1,6 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Easing, Freeze, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { anim, clamp, tc } from "./outils";
+import type { Theme } from "./theme";
+import { SortieGlobe } from "./TransitionGlobe";
 
 // Transitions entre deux scènes (elles habillent la FIN de la scène qui part).
 // - "flash"   : la scène part dans un flash blanc (la suivante sort du blanc).
@@ -8,11 +10,13 @@ import { anim, clamp, tc } from "./outils";
 //               glissent chacune de son côté et révèlent la scène suivante (qui joue déjà dessous).
 // - "vhs"     : Effet 11 - rembobinage VHS : l'image repart très vite en arrière, avec des
 //               lignes, un décalage de couleurs, « ◀◀ » et un timecode qui défile à l'envers.
+// - "globe"   : Effet 12 - un globe 3D tombe et rebondit, des villes s'allument et se relient,
+//               puis il grossit et un trou rond s'ouvre sur la scène suivante (qui joue déjà dessous).
 // - "coupe"   : coupe franche.
-export type TypeTransition = "flash" | "ciseaux" | "vhs" | "coupe";
+export type TypeTransition = "flash" | "ciseaux" | "vhs" | "globe" | "coupe";
 
-export const DUREE_TRANSITION: Record<TypeTransition, number> = { flash: 0.25, ciseaux: 0.7, vhs: 0.8, coupe: 0 }; // secondes
-export const CHEVAUCHE: Record<TypeTransition, boolean> = { flash: false, ciseaux: true, vhs: false, coupe: false };
+export const DUREE_TRANSITION: Record<TypeTransition, number> = { flash: 0.25, ciseaux: 0.7, vhs: 0.8, globe: 1.3, coupe: 0 }; // secondes
+export const CHEVAUCHE: Record<TypeTransition, boolean> = { flash: false, ciseaux: true, vhs: false, globe: true, coupe: false };
 
 const Ciseaux: React.FC<{ taille: number }> = ({ taille }) => (
   <svg width={taille} height={taille} viewBox="0 0 64 64">
@@ -22,8 +26,9 @@ const Ciseaux: React.FC<{ taille: number }> = ({ taille }) => (
   </svg>
 );
 
-export const Sortie: React.FC<{ type: TypeTransition; duree: number; longueur: number; secondesDebut: number; children: React.ReactNode }> = ({
+export const Sortie: React.FC<{ type: TypeTransition; duree: number; longueur: number; secondesDebut: number; theme: Theme; children: React.ReactNode }> = ({
   type,
+  theme,
   duree,
   longueur,
   secondesDebut,
@@ -42,6 +47,13 @@ export const Sortie: React.FC<{ type: TypeTransition; duree: number; longueur: n
         {children}
         <AbsoluteFill style={{ background: "white", opacity: anim(f, [debut, duree], [0, 1]) }} />
       </AbsoluteFill>
+    );
+  }
+  if (type === "globe") {
+    return (
+      <SortieGlobe theme={theme} k={k} L={longueur}>
+        {children}
+      </SortieGlobe>
     );
   }
   if (type === "ciseaux") {

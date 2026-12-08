@@ -16,12 +16,20 @@ Tout le style est déjà codé dans `src/styles/animation-3d/`. **On ne recopie 
 | `compteur` | gros chiffre qui grimpe + courbe d'animation avec images-clés | /compteur-qui-grimpe |
 | `notifications` | notifications qui tombent et s'empilent sur un écran verrouillé | /pluie-de-notifications |
 | `cartes` | mur de cartes 3D qui se retournent en vague et forment une affiche | /cartes-qui-se-retournent |
+| transition `globe` | globe 3D qui tombe et rebondit, villes reliées, s'ouvre sur la scène suivante | /transition-globe |
 
-Transitions (sortie de chaque scène, champ `transition`) : `"flash"` (défaut), `"ciseaux"` (/coupe-ciseaux), `"vhs"` (/rembobinage-vhs), `"coupe"`.
+Transitions (sortie de chaque scène, champ `transition`) : `"flash"` (défaut), `"ciseaux"` (/coupe-ciseaux), `"vhs"` (/rembobinage-vhs), `"globe"` (/transition-globe), `"coupe"`.
 Pour inventer un effet : /nouvel-effet.
 
+## Choix libre : pas deux fois la même vidéo
+- **Aucune scène n'est obligatoire**, aucun ordre n'est imposé. Le montage, le tunnel, le téléphone, les mots, la fin au clavier sont tous des options.
+- Avant de proposer, **lire `historique.md`** (dans ce dossier) : proposer d'abord les scènes, transitions et options **pas encore utilisées**, et ne jamais reprendre exactement la même combinaison qu'une vidéo précédente.
+- Questions avec AskUserQuestion en **choix multiples** (`multiSelect: true`) : « Quelles scènes ? », « Quelles transitions ? ». Marquer « (nouveau) » ce qui n'a jamais servi, « (déjà utilisé) » le reste.
+- Si l'utilisateur veut un effet qui n'existe pas : /nouvel-effet.
+- Après le rendu final : ajouter une ligne à `historique.md`.
+
 ## Recette pour une nouvelle vidéo
-1. Demander (AskUserQuestion) : marque, couleur, format (horizontal / vertical / carré), durée, phrase de fin, mots qui traversent, logo (forme + symbole, ou image PNG), et **les scènes dans l'ordre voulu** (proposer l'ordre conseillé ci-dessous).
+1. Demander (AskUserQuestion) : marque, couleur, format (horizontal / vertical / carré), durée, phrase de fin, logo (forme + symbole, ou image PNG), puis **les scènes et transitions choisies librement** (voir « Choix libre »), puis leur ordre.
 2. Créer `src/<Nom>.tsx` qui exporte un `Theme` et des `Animation3DProps` (modèle : `src/PulseGym.tsx`).
 3. Dans `src/Root.tsx`, dossier `Style-Animation-3D` :
 ```tsx
@@ -50,7 +58,9 @@ Pour inventer un effet : /nouvel-effet.
 ] }
 ```
 - `duree` en secondes ; avec `dureeTotale`, tout est mis à l'échelle pour tomber pile (chevauchements des ciseaux compris).
-- Ordre conseillé : `montage` (finit par la plongée dans l'écran) → scènes du milieu → `tunnel` avec téléphone + `transition: "coupe"` → `fin` (qui sort du blanc du logo).
+- Enchaînements qui vont bien (exemples, pas une obligation) : `montage` avec plongée → n'importe quelle scène ; `tunnel` avec téléphone + `transition: "coupe"` → `fin` (on sort du blanc du logo).
+- Options libres sur **toutes** les scènes : `motsParDessus: ["Mot.", "Mot."]` (mots qui traversent la caméra par-dessus).
+- `montage` : `plongee: false`, `curseur: false`. `tunnel` : `telephone: false`, `mots: []`.
 - Durées mini conseillées : montage 2,5 s, tunnel 2,4 s, fin 2,4 s, les autres 1,8 s.
 
 ## Règles du style

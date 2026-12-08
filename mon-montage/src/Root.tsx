@@ -139,6 +139,24 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           defaultProps={PULSE_GYM}
         />
+        {/* Essai d'une transition seule */}
+        <Composition
+          id="Test-Globe"
+          component={Animation3D}
+          calculateMetadata={calculerAnimation3D}
+          durationInFrames={60}
+          fps={60}
+          width={1080}
+          height={1920}
+          defaultProps={{
+            theme: PULSE_GYM.theme,
+            format: "vertical" as const,
+            scenes: [
+              { effet: "compteur" as const, duree: 2, transition: "globe" as const },
+              { effet: "notifications" as const, duree: 2 },
+            ],
+          }}
+        />
       </Folder>
     </>
   );
