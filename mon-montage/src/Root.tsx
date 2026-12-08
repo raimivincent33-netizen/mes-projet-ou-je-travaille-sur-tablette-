@@ -4,6 +4,7 @@ import { WhatsAppDemo } from "./WhatsAppDemo";
 import { WhatsApp3D } from "./WhatsApp3D";
 import { SpotifyPub } from "./SpotifyPub";
 import { WhatsAppPub } from "./WhatsAppPub";
+import { YouTubePub } from "./YouTubePub";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -81,6 +82,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="WhatsAppPub"
         component={WhatsAppPub}
+        durationInFrames={900}
+        fps={60}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="YouTubePub"
+        component={YouTubePub}
         durationInFrames={900}
         fps={60}
         width={1920}
