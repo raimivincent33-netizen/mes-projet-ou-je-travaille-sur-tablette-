@@ -139,6 +139,21 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           defaultProps={PULSE_GYM}
         />
+        {/* Essai de l'effet logo en particules */}
+        <Composition
+          id="Test-Particules"
+          component={Animation3D}
+          calculateMetadata={calculerAnimation3D}
+          durationInFrames={60}
+          fps={60}
+          width={1080}
+          height={1920}
+          defaultProps={{
+            theme: PULSE_GYM.theme,
+            format: "vertical" as const,
+            scenes: [{ effet: "particules" as const, duree: 4 }],
+          }}
+        />
         {/* Essai d'une transition seule */}
         <Composition
           id="Test-Globe"

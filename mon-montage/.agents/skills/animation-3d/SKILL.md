@@ -16,6 +16,7 @@ Tout le style est déjà codé dans `src/styles/animation-3d/`. **On ne recopie 
 | `compteur` | gros chiffre qui grimpe + courbe d'animation avec images-clés | /compteur-qui-grimpe |
 | `notifications` | notifications qui tombent et s'empilent sur un écran verrouillé | /pluie-de-notifications |
 | `cartes` | mur de cartes 3D qui se retournent en vague et forment une affiche | /cartes-qui-se-retournent |
+| `particules` | galaxie de particules → logo → explosion → le nom se reforme | /logo-en-particules |
 | transition `globe` | globe 3D qui tombe et rebondit, villes reliées, s'ouvre sur la scène suivante | /transition-globe |
 
 Transitions (sortie de chaque scène, champ `transition`) : `"flash"` (défaut), `"ciseaux"` (/coupe-ciseaux), `"vhs"` (/rembobinage-vhs), `"globe"` (/transition-globe), `"coupe"`.

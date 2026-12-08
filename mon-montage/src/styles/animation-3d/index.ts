@@ -16,3 +16,4 @@ export { CartesQuiSeRetournent } from "./CartesQuiSeRetournent";
 export { Sortie, EntreeFlash } from "./Transitions";
 export type { TypeTransition } from "./Transitions";
 export { SortieGlobe, VILLES_PAR_DEFAUT } from "./TransitionGlobe";
+export { ParticulesLogo } from "./ParticulesLogo";
