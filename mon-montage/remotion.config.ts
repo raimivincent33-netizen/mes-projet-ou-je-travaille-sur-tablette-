@@ -17,3 +17,6 @@ const localBrowser =
 if (fs.existsSync(localBrowser)) {
   Config.setBrowserExecutable(localBrowser);
 }
+
+// Rendu 3D (WebGL) sans carte graphique : moteur logiciel « swangle ».
+Config.setChromiumOpenGlRenderer("swangle");

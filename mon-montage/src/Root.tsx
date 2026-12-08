@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { WhatsAppDemo } from "./WhatsAppDemo";
+import { WhatsApp3D } from "./WhatsApp3D";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -54,6 +55,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="WhatsAppDemo"
         component={WhatsAppDemo}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="WhatsApp3D"
+        component={WhatsApp3D}
         durationInFrames={600}
         fps={30}
         width={1080}
