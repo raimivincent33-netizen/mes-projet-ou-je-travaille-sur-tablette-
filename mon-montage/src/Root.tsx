@@ -8,6 +8,7 @@ import { YouTubePub } from "./YouTubePub";
 import { YouTubeTunnel } from "./YouTubeTunnel";
 import { Animation3D, calculerAnimation3D, THEME_YOUTUBE } from "./styles/animation-3d";
 import { PULSE_GYM } from "./PulseGym";
+import { calculerPubIA, PubIA } from "./PubIA";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -106,6 +107,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition id="PubIA" component={PubIA} calculateMetadata={calculerPubIA} durationInFrames={60} fps={60} width={1080} height={1920} />
       <Folder name="Style-Animation-3D">
         {/* Démo de toutes les scènes du style, avec le thème YouTube */}
         <Composition

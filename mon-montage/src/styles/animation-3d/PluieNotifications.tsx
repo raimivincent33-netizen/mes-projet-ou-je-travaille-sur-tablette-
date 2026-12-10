@@ -70,11 +70,11 @@ export const PluieNotifications: React.FC<EffetProps> = ({ duree, theme }) => {
               }}
             >
               <div style={{ width: M.h * 0.56, height: M.h * 0.56, borderRadius: M.h * 0.15, background: theme.couleur, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", color: encre(theme.couleur), fontWeight: 900, fontSize: M.h * 0.32 }}>
-                {theme.marque.slice(0, 1)}
+                {(nt.app ?? theme.marque).slice(0, 1)}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", color: "rgba(255,255,255,0.6)", fontSize: M.h * 0.16, fontWeight: 600 }}>
-                  <span>{theme.marque.toUpperCase()}</span>
+                  <span>{(nt.app ?? theme.marque).toUpperCase()}</span>
                   <span>maintenant</span>
                 </div>
                 <div style={{ color: "white", fontSize: M.h * 0.2, fontWeight: 800, marginTop: 4 }}>{nt.titre}</div>

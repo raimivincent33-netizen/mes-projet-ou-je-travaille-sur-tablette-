@@ -29,7 +29,9 @@ export type Theme = {
   motCle?: string; // partie de la phrase écrite en couleur de marque
   logo: Logo;
   compteur: { de: number; a: number; suffixe?: string; label: string };
-  notifications: { titre: string; texte: string }[];
+  notifications: { titre: string; texte: string; app?: string }[]; // app : nom affiché (sinon la marque)
+  livre?: { couverture: string; pages: string[] }; // carnet 3D : images dans public/, pages dans l'ordre (gauche, droite, gauche, droite...)
+  offre?: { avant: string; apres: string; badge?: string; appel: string; sousAppel?: string }; // scène prix promo
   villes?: Ville[]; // transition globe : la 1re ville est le centre, les autres y sont reliées par des arcs
 };
 

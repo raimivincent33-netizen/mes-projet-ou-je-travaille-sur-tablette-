@@ -17,3 +17,5 @@ export { Sortie, EntreeFlash } from "./Transitions";
 export type { TypeTransition } from "./Transitions";
 export { SortieGlobe, VILLES_PAR_DEFAUT } from "./TransitionGlobe";
 export { ParticulesLogo } from "./ParticulesLogo";
+export { Carnet3D, REPERES_CARNET, imageImpactCarnet } from "./Carnet3D";
+export { SceneMots, PrixPromo, Etincelle } from "./ScenesTexte";

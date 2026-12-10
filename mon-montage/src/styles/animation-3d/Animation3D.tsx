@@ -6,6 +6,8 @@ import { FinLogoClavier } from "./FinLogoClavier";
 import type { EffetProps, Orientation } from "./outils";
 import { PLANS } from "./outils";
 import { ParticulesLogo } from "./ParticulesLogo";
+import { Carnet3D } from "./Carnet3D";
+import { PrixPromo, SceneMots } from "./ScenesTexte";
 import { PluieNotifications } from "./PluieNotifications";
 import { TableDeMontage } from "./TableDeMontage";
 import type { Theme } from "./theme";
@@ -24,6 +26,9 @@ export const EFFETS = {
   notifications: PluieNotifications,
   fin: FinLogoClavier,
   particules: ParticulesLogo,
+  carnet: Carnet3D,
+  mots: SceneMots,
+  prix: PrixPromo,
 } satisfies Record<string, React.FC<EffetProps>>;
 
 export type NomEffet = keyof typeof EFFETS;
