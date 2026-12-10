@@ -38,6 +38,7 @@ export type Scene = {
   duree: number; // en secondes
   transition?: TypeTransition; // sortie de la scène ("flash" par défaut)
   options?: Record<string, unknown>;
+  theme?: Partial<Theme>; // couleurs (ou textes) propres à cette scène : pour mélanger les couleurs
 };
 
 export type Animation3DProps = {
@@ -93,7 +94,7 @@ export const Animation3D: React.FC<Animation3DProps> = (props) => {
         return (
           <Sequence key={p.debut} from={p.debut} durationInFrames={p.len} name={p.scene.effet}>
             <Sortie type={p.type} duree={p.len} longueur={p.longueur} secondesDebut={p.debut / fps} theme={props.theme}>
-              <Effet duree={p.len} theme={props.theme} totalSecondes={totalSecondes} options={p.scene.options} />
+              <Effet duree={p.len} theme={{ ...props.theme, ...p.scene.theme }} totalSecondes={totalSecondes} options={p.scene.options} />
               {/* Option libre sur n'importe quelle scène : des mots qui traversent la caméra par-dessus */}
               {Array.isArray(p.scene.options?.motsParDessus) && (
                 <MotsQuiTraversent mots={p.scene.options.motsParDessus as string[]} debut={p.len * 0.1} fin={p.len * 0.8} couleur={props.theme.couleur} police={props.theme.police} />

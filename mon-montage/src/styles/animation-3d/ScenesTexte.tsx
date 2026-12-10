@@ -19,14 +19,23 @@ export const SceneMots: React.FC<EffetProps> = ({ duree, theme, options }) => {
   const { plan, fps } = useFormat();
   const sec = f / fps;
   const mots = (options?.mots as string[] | undefined) ?? theme.mots;
+  // Option couleurs : le fond change de couleur à chaque mot (fondu rapide)
+  const couleurs = (options?.couleurs as string[] | undefined) ?? [theme.couleur];
+  const pas = (duree * 0.9) / Math.max(1, mots.length);
+  const k = (f - duree * 0.02) / pas;
+  const i0 = Math.max(0, Math.min(couleurs.length - 1, Math.floor(k) % couleurs.length));
+  const i1 = Math.min(couleurs.length - 1, (i0 + 1) % couleurs.length);
+  const melange = Math.max(0, Math.min(1, (k - Math.floor(k) - 0.8) / 0.2));
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 50%, ${theme.couleur}aa, ${theme.fond} 75%)` }}>
+    <AbsoluteFill style={{ background: theme.fond }}>
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 50%, ${couleurs[i0]}cc, ${theme.fond} 75%)`, opacity: 1 - melange }} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 50%, ${couleurs[i1]}cc, ${theme.fond} 75%)`, opacity: melange }} />
       <Plan>
         {new Array(18).fill(0).map((_, i) => {
           const x = random(`ex${i}`) * plan.w;
           const y = ((random(`ey${i}`) * plan.h - sec * (30 + random(`ev${i}`) * 60)) % plan.h + plan.h) % plan.h;
           const sc = 0.5 + 0.5 * Math.sin(sec * (2 + random(`es${i}`) * 3) + i);
-          return <Etincelle key={i} x={x} y={y} taille={(20 + random(`et${i}`) * 50) * (0.6 + sc * 0.4)} couleur={theme.couleur2} opacite={0.25 + sc * 0.5} rotation={sec * 20 + i * 30} />;
+          return <Etincelle key={i} x={x} y={y} taille={(20 + random(`et${i}`) * 50) * (0.6 + sc * 0.4)} couleur={i % 2 ? theme.couleur2 : couleurs[i % couleurs.length]} opacite={0.25 + sc * 0.5} rotation={sec * 20 + i * 30} />;
         })}
       </Plan>
       <MotsQuiTraversent mots={mots} debut={duree * 0.02} fin={duree * 0.92} couleur={theme.couleur2} police={theme.police} taille={150} />

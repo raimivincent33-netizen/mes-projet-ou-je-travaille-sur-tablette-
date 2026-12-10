@@ -13,14 +13,17 @@ const MISES: Record<Orientation, { x: number; w: number; h: number; haut: number
   carre: { x: 90, w: 900, h: 150, haut: 330, max: 4, heureY: 50 },
 };
 
-export const PluieNotifications: React.FC<EffetProps> = ({ duree, theme }) => {
+export const PluieNotifications: React.FC<EffetProps> = ({ duree, theme, options }) => {
   const f = useCurrentFrame();
   const { orientation, plan, fps } = useFormat();
   const M = MISES[orientation];
   const sec = f / fps;
   const notifs = theme.notifications;
   const n = notifs.length;
-  const arrivee = (i: number) => duree * (0.1 + (i * 0.65) / Math.max(1, n));
+  // Options debut / fin (fractions) : quand tombent la première et la dernière notification.
+  const d0 = (options?.debut as number | undefined) ?? 0.1;
+  const d1 = (options?.fin as number | undefined) ?? 0.75;
+  const arrivee = (i: number) => duree * (d0 + (i * (d1 - d0)) / Math.max(1, n));
   const ressort = (i: number) => spring({ frame: f - arrivee(i), fps, config: { damping: 13, stiffness: 140, mass: 0.8 } });
   const pas = M.h + 24;
   const zoom = interpolate(f, [0, duree], [1.04, 1], clamp);

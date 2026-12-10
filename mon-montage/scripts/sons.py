@@ -55,8 +55,11 @@ def whoosh(d=0.55, f0=400, f1=4000):
     return sortie * forme
 
 
-ecrire("whoosh.wav", whoosh(), 0.8)
-ecrire("swoosh.wav", whoosh(0.3, 800, 6000), 0.6)
+ecrire("whoosh.wav", filtre(whoosh(0.45, 300, 2500), 3000), 0.5)  # doux et discret
+ecrire("swoosh.wav", filtre(whoosh(0.25, 500, 3500), 3500), 0.4)
+tt = t(0.3)
+coup = np.sin(2 * np.pi * np.cumsum(90 * np.exp(-tt * 20) + 50) / SR) * env(len(tt), 0.001, 0.07)
+ecrire("coup.wav", coup, 0.8)  # petit coup sourd (mot qui arrive)
 
 tt = t(1.2)
 ding = sum(np.sin(2 * np.pi * f * tt) * a for f, a in [(1318.5, 1), (2637, 0.35), (1975.5, 0.25)]) * env(len(tt), 0.002, 0.25)
@@ -99,71 +102,120 @@ tampon = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-tt * 6) + 40) / SR) * env(len
 tampon += filtre(rng.standard_normal(len(tt)), 2500) * env(len(tt), 0.001, 0.08) * 0.8
 ecrire("tampon.wav", tampon, 1.0)
 
-# --- Musique de fond : électro douce et énergique, 118 BPM, La mineur (Am - F - C - G) ---
-BPM = 118
+# --- Musique de fond DYNAMIQUE : 128 BPM, La mineur (Am - F - C - G),
+# grosse caisse qui frappe, basse qui pompe, accords « supersaw » sur les contretemps,
+# montées (risers) avant chaque changement de scène et cymbale au « drop ».
+# Repères des scènes (secondes) : 3e argument, ex. "0,4.4,10.1" (facultatif).
+REPERES = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 and sys.argv[3] else []
+BPM = 128
 temps = 60 / BPM
 N = int(SR * DUREE_MUSIQUE)
-L = np.zeros(N)
-R = np.zeros(N)
+bus = np.zeros((N, 2))   # tout sauf la grosse caisse (passe dans le sidechain)
+kick_bus = np.zeros((N, 2))
+sidechain = np.ones(N)
 
 
-def poser(sig, debut, gauche=1.0, droite=1.0):
+def poser(dest, sig, debut, g=1.0, d=1.0):
     k = int(SR * debut)
-    if k >= N:
+    if k >= N or k + len(sig) <= 0:
         return
+    if k < 0:
+        sig = sig[-k:]
+        k = 0
     fin = min(N, k + len(sig))
-    L[k:fin] += sig[: fin - k] * gauche
-    R[k:fin] += sig[: fin - k] * droite
+    dest[k:fin, 0] += sig[: fin - k] * g
+    dest[k:fin, 1] += sig[: fin - k] * d
 
 
-tt = t(0.35)
-kick = np.sin(2 * np.pi * np.cumsum(150 * np.exp(-tt * 28) + 48) / SR) * env(len(tt), 0.001, 0.12)
-m = int(SR * 0.18)
-clap = filtre(rng.standard_normal(m), (900, 5000)) * env(m, 0.001, 0.05)
-m = int(SR * 0.05)
-hat = filtre(rng.standard_normal(m), 7000, "high") * env(m, 0.0005, 0.015)
+tt = t(0.4)
+kick = np.sin(2 * np.pi * np.cumsum(190 * np.exp(-tt * 32) + 52) / SR) * env(len(tt), 0.0008, 0.16)
+kick[: int(SR * 0.004)] += filtre(rng.standard_normal(int(SR * 0.004)), 3000, "high") * 0.6
+m = int(SR * 0.22)
+clap = sum(np.roll(filtre(rng.standard_normal(m), (1000, 6000)) * env(m, 0.001, 0.045), int(SR * dt)) for dt in (0, 0.008, 0.017))
+clap += np.sin(2 * np.pi * 220 * t(0.22)) * env(m, 0.001, 0.03) * 0.5
+m = int(SR * 0.04)
+hat = filtre(rng.standard_normal(m), 8000, "high") * env(m, 0.0005, 0.012)
+m = int(SR * 0.25)
+ohat = filtre(rng.standard_normal(m), 7000, "high") * env(m, 0.001, 0.08)
+m = int(SR * 2.5)
+crash = filtre(rng.standard_normal(m), 5000, "high") * env(m, 0.001, 0.7)
 
 note = lambda midi: 440 * 2 ** ((midi - 69) / 12)
-accords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
-basses = [45, 41, 48, 43]
-nb_temps = int(DUREE_MUSIQUE / temps) + 1
-for b in range(nb_temps):
-    debut = b * temps
+accords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
+basses = [33, 29, 36, 31]
+
+
+def supersaw(freqs, d):
+    tb = t(d)
+    s = np.zeros(len(tb))
+    for fr in freqs:
+        for dt in (-0.012, -0.006, 0, 0.006, 0.012):
+            s += 2 * ((fr * (1 + dt) * tb + rng.random()) % 1) - 1
+    return s
+
+
+# Temps « calmes » juste avant un drop (pas de grosse caisse pendant 2 temps)
+def avant_drop(x):
+    return any(0 < r - x <= 2 * temps + 1e-3 for r in REPERES if r > 0.5)
+
+
+nb = int(DUREE_MUSIQUE / temps) + 1
+for b in range(nb):
+    x = b * temps
     mesure = b // 4
     acc = accords[mesure % 4]
-    intro = mesure < 1
-    if not intro:
-        poser(kick * 0.9, debut)
+    calme = avant_drop(x)
+    if not calme:
+        poser(kick_bus, kick, x)
+        k0 = int(SR * x)
+        dur = int(SR * temps * 0.75)
+        if k0 < N:
+            fin = min(N, k0 + dur)
+            sidechain[k0:fin] = np.minimum(sidechain[k0:fin], 1 - 0.65 * np.exp(-np.arange(fin - k0) / (SR * 0.09)))
     if b % 2 == 1:
-        poser(clap * (0.3 if intro else 0.45), debut, 0.9, 1.0)
-    for h in range(2):
-        poser(hat * (0.18 if h else 0.1), debut + h * temps / 2, 0.7, 1.0)
-    # Basse en croches, coupée par le kick (effet « pompe »)
-    for h in range(2):
-        d = temps / 2
-        tb = t(d)
-        fb = note(basses[mesure % 4])
-        s = (np.sin(2 * np.pi * fb * tb) + 0.3 * np.sign(np.sin(2 * np.pi * fb * tb))) * env(len(tb), 0.01, 0.12)
-        poser(filtre(s, 600) * (0.35 if intro else 0.55), debut + h * d)
-    # Arpège pincé en doubles croches
+        poser(bus, clap * 0.55, x, 0.95, 1.0)
     for h in range(4):
-        d = temps / 4
-        tb = t(d * 1.5)
-        fa = note(acc[(b * 4 + h) % 3] + 12)
-        scie = 2 * ((fa * tb) % 1) - 1
-        s = filtre(scie, 2200) * env(len(tb), 0.003, 0.09)
-        cote = 0.6 + 0.4 * ((b * 4 + h) % 2)
-        poser(s * 0.16, debut + h * d, cote, 1.6 - cote)
-    # Nappe d'accord au début de chaque mesure
-    if b % 4 == 0:
-        tb = t(temps * 4)
-        s = sum(np.sin(2 * np.pi * note(m_) * tb) + 0.5 * np.sin(2 * np.pi * note(m_) * 1.003 * tb) for m_ in acc)
-        s = s * env(len(tb), 0.4, 2.5)
-        poser(filtre(s, 1500) * 0.07, debut, 1.0, 0.85)
+        poser(bus, hat * (0.22 if h % 2 else 0.12), x + h * temps / 4, 0.75, 1.0)
+    poser(bus, ohat * 0.16, x + temps / 2, 1.0, 0.8)
+    # Basse sur le contretemps (house)
+    tb = t(temps / 2)
+    fb = note(basses[mesure % 4])
+    sb = (np.sin(2 * np.pi * fb * tb) * 0.9 + 0.35 * (2 * ((2 * fb * tb) % 1) - 1)) * env(len(tb), 0.004, 0.14)
+    poser(bus, filtre(sb, 900) * 0.75, x + temps / 2)
+    # Accords supersaw courts sur les contretemps
+    if b % 4 in (0, 1, 2, 3):
+        st = supersaw([note(m_ + 12) for m_ in acc], temps * 0.35) * env(int(SR * temps * 0.35), 0.003, 0.06)
+        poser(bus, filtre(st, 3800) * 0.05, x + temps / 2, 0.9, 1.1)
+    # Arpège brillant en doubles croches
+    for h in range(4):
+        tb = t(temps / 4 * 1.4)
+        fa = note(acc[(b * 4 + h) % 3] + 24)
+        sc = 2 * ((fa * tb) % 1) - 1
+        cote = 0.55 + 0.45 * ((b * 4 + h) % 2)
+        poser(bus, filtre(sc, 5000) * env(len(tb), 0.002, 0.06) * 0.07, x + h * temps / 4, cote, 1.55 - cote)
 
-musique = np.stack([L, R], axis=1)
-fondu = int(SR * 1.5)
+# Montées avant chaque changement de scène + cymbale au drop
+for r in REPERES:
+    if r < 0.5:
+        continue
+    d = min(1.6, r)
+    tb = t(d)
+    bruit = rng.standard_normal(len(tb))
+    rise = np.zeros(len(tb))
+    blocs = 30
+    for k in range(blocs):
+        a_, b_ = k * len(tb) // blocs, (k + 1) * len(tb) // blocs
+        fc = 400 * (9000 / 400) ** (k / blocs)
+        rise[a_:b_] = filtre(bruit, (fc * 0.7, min(fc * 1.4, 20000)))[a_:b_]
+    rise *= np.linspace(0, 1, len(tb)) ** 2
+    rise += np.sin(2 * np.pi * np.cumsum(200 + 600 * (tb / d) ** 2) / SR) * (tb / d) ** 2 * 0.25
+    poser(bus, rise * 0.22, r - d)
+    poser(bus, crash * 0.3, r)
+    poser(kick_bus, kick * 1.1, r)
+
+musique = bus * sidechain[:, None] + kick_bus * 0.95
+musique = np.tanh(musique * 1.4) / np.tanh(1.4)  # un peu de saturation : plus de punch
+fondu = int(SR * 1.2)
 musique[-fondu:] *= np.linspace(1, 0, fondu)[:, None]
-musique[: int(SR * 0.3)] *= np.linspace(0, 1, int(SR * 0.3))[:, None]
-ecrire("musique.wav", musique, 0.8)
+ecrire("musique.wav", musique, 0.9)
 print("Sons prêts dans", DEST)
