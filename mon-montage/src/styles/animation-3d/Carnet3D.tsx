@@ -76,13 +76,62 @@ const Feuille: React.FC<{ recto: THREE.Texture; verso: THREE.Texture; angle: num
   );
 };
 
+export { useTextures as useTexturesCarnet, PW as LARGEUR_PAGE, PH as HAUTEUR_PAGE };
+
+// Le carnet seul (objet 3D réutilisable, spirale en x = 0, pages vers +x quand il est fermé).
+// tex = [couverture, page gauche, page droite, ...] ; ouvre et tours de 0 à 1.
+export const CarnetObjet: React.FC<{ tex: THREE.Texture[]; ouvre: number; tours: number[]; couleur: string; spirale?: string; matiere?: "papier" | "brillant" }> = ({
+  tex,
+  ouvre,
+  tours,
+  couleur,
+  spirale = "#e7a593",
+}) => {
+  const [couv, ...pages] = tex;
+  const nDoubles = Math.floor(pages.length / 2);
+  const feuilles: { recto: THREE.Texture; verso: THREE.Texture; p: number }[] = [{ recto: couv, verso: pages[0], p: ouvre }];
+  for (let k = 1; k < nDoubles; k++) feuilles.push({ recto: pages[2 * k - 1], verso: pages[2 * k], p: tours[k - 1] ?? 0 });
+  const fond = pages[2 * nDoubles - 1] ?? couv;
+  const n = feuilles.length;
+  return (
+    <>
+        {/* Dos du carnet (carton) */}
+        <mesh position={[PW / 2, 0, -0.05]}>
+          <boxGeometry args={[PW + 0.06, PH + 0.06, 0.06]} />
+          <meshPhysicalMaterial color={couleur} roughness={0.45} clearcoat={0.6} />
+        </mesh>
+        {ouvre > 0.5 && (
+          <mesh position={[-PW / 2, 0, -0.05]}>
+            <boxGeometry args={[PW + 0.06, PH + 0.06, 0.06]} />
+            <meshPhysicalMaterial color={couleur} roughness={0.45} clearcoat={0.6} />
+          </mesh>
+        )}
+        {/* Page de droite tout en dessous */}
+        <mesh position={[PW / 2, 0, -0.015]}>
+          <planeGeometry args={[PW, PH]} />
+          <meshStandardMaterial map={fond} roughness={0.85} />
+        </mesh>
+        {feuilles.map((fe, k) => {
+          const z = fe.p < 0.5 ? 0.004 * (n - k) : 0.004 * (k + 1);
+          return <Feuille key={k} recto={fe.recto} verso={fe.verso} angle={fe.p * Math.PI} z={z} />;
+        })}
+        {/* Spirale */}
+        {new Array(9).fill(0).map((_, k) => (
+          <mesh key={k} position={[0, -PH / 2 + 0.2 + (k * (PH - 0.4)) / 8, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.1, 0.022, 12, 32]} />
+            <meshStandardMaterial color={spirale} metalness={0.5} roughness={0.3} />
+          </mesh>
+        ))}
+    </>
+  );
+};
+
 const Scene: React.FC<{ duree: number; theme: Theme; tex: THREE.Texture[]; spirale: string }> = ({ duree, theme, tex, spirale }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const D = duree;
   const sec = f / fps;
-  const [couv, ...pages] = tex;
-  const nDoubles = Math.floor(pages.length / 2);
+  const nDoubles = Math.floor((tex.length - 1) / 2);
   const tours = REPERES_CARNET.tours(Math.max(0, nDoubles - 1));
 
   // Chute avec rebond
@@ -103,10 +152,6 @@ const Scene: React.FC<{ duree: number; theme: Theme; tex: THREE.Texture[]; spira
   const camZ = interpolate(ouvre, [0, 1], [dFerme, dOuvert]) * pousse;
 
   // Feuilles : la couverture, puis une feuille par double page suivante
-  const feuilles: { recto: THREE.Texture; verso: THREE.Texture; p: number }[] = [{ recto: couv, verso: pages[0], p: ouvre }];
-  for (let k = 1; k < nDoubles; k++) feuilles.push({ recto: pages[2 * k - 1], verso: pages[2 * k], p: anglesTours[k - 1] ?? 0 });
-  const fond = pages[2 * nDoubles - 1] ?? couv;
-  const n = feuilles.length;
 
   return (
     <>
@@ -119,33 +164,7 @@ const Scene: React.FC<{ duree: number; theme: Theme; tex: THREE.Texture[]; spira
         rotation={[-0.32 + Math.sin(sec * 1.1) * 0.05, Math.sin(sec * 0.8) * 0.11 + (1 - ouvre) * 0.25, Math.sin(sec * 0.6) * 0.02]}
         scale={[1 + ecrase * 0.4, 1 - ecrase, 1]}
       >
-        {/* Dos du carnet (carton) */}
-        <mesh position={[PW / 2, 0, -0.05]}>
-          <boxGeometry args={[PW + 0.06, PH + 0.06, 0.06]} />
-          <meshStandardMaterial color={theme.couleur} roughness={0.6} />
-        </mesh>
-        {ouvre > 0.5 && (
-          <mesh position={[-PW / 2, 0, -0.05]}>
-            <boxGeometry args={[PW + 0.06, PH + 0.06, 0.06]} />
-            <meshStandardMaterial color={theme.couleur} roughness={0.6} />
-          </mesh>
-        )}
-        {/* Page de droite tout en dessous */}
-        <mesh position={[PW / 2, 0, -0.015]}>
-          <planeGeometry args={[PW, PH]} />
-          <meshStandardMaterial map={fond} roughness={0.85} />
-        </mesh>
-        {feuilles.map((fe, k) => {
-          const z = fe.p < 0.5 ? 0.004 * (n - k) : 0.004 * (k + 1);
-          return <Feuille key={k} recto={fe.recto} verso={fe.verso} angle={fe.p * Math.PI} z={z} />;
-        })}
-        {/* Spirale */}
-        {new Array(9).fill(0).map((_, k) => (
-          <mesh key={k} position={[0, -PH / 2 + 0.2 + (k * (PH - 0.4)) / 8, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.1, 0.022, 12, 32]} />
-            <meshStandardMaterial color={spirale} metalness={0.5} roughness={0.3} />
-          </mesh>
-        ))}
+        <CarnetObjet tex={tex} ouvre={ouvre} tours={anglesTours} couleur={theme.couleur} spirale={spirale} />
       </group>
     </>
   );

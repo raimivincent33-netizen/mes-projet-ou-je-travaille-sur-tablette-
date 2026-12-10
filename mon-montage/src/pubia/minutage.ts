@@ -1,6 +1,6 @@
-// Durées des morceaux de voix off (secondes), voix Adam (VoxCPM2). Fichier réécrit par le montage
-// à partir de public/pubia/voix-N.wav (scripts/voix-pubia.py).
+// Durées des morceaux de voix off (secondes), voix Adam (VoxCPM2, série Histoire des Prophètes).
+// Générées par scripts/voix-pubia.py, pauses internes raccourcies (0,18 s max), débit +5 %.
 export const VOIX = {
   present: true,
-  morceaux: [2.969, 4.16, 3.968, 5.76, 5.981, 4.244],
+  morceaux: [2.575, 3.381, 2.843, 5.255, 4.112, 3.298],
 };

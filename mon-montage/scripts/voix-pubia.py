@@ -87,12 +87,23 @@ def main():
             w = vox.generate(text=f"({STYLE})" + dit, reference_wav_path=REF, cfg_value=2.0, inference_timesteps=10)
             sr = vox.tts_model.sample_rate
             a = couper(np.asarray(w, dtype=np.float32), sr)
-            seg, _ = wh.transcribe(librosa.resample(a, orig_sr=sr, target_sr=16000), language="fr", beam_size=5)
+            seg, _ = wh.transcribe(librosa.resample(a, orig_sr=sr, target_sr=16000), language="fr", beam_size=5,
+                                   initial_prompt="Pub IA à zéro euro. ChatGPT, Gemini, Canva, Claude. Des prompts. Commente Chariow.")
             hyp = " ".join(x.text.strip() for x in seg).strip()
             sc, diffs = score(texte, hyp)
-            print(f"[{i}] essai {essai + 1} ({time.time() - t0:.0f}s) score {sc:.3f} « {hyp} » {diffs}", flush=True)
+            # Fluidité : plus longue pause à l'intérieur de la phrase (en ms)
+            env = np.convolve(np.abs(a), np.ones(int(0.02 * sr)) / int(0.02 * sr), mode="same")
+            silence = env < 0.012
+            pause, cur = 0, 0
+            for v in silence[int(0.1 * sr):-int(0.1 * sr)]:
+                cur = cur + 1 if v else 0
+                pause = max(pause, cur)
+            pause_ms = int(pause / sr * 1000)
+            if pause_ms > 450:
+                diffs = diffs + [f"pause {pause_ms} ms"]
+            print(f"[{i}] essai {essai + 1} ({time.time() - t0:.0f}s) score {sc:.3f} pause {pause_ms}ms « {hyp} » {diffs}", flush=True)
             if meilleur is None or (sc, -len(diffs)) > (meilleur["score"], -len(meilleur["diffs"])):
-                meilleur = dict(score=sc, diffs=diffs, audio=a, sr=sr, hyp=hyp, dit=dit, graine=graine)
+                meilleur = dict(score=sc, diffs=diffs, audio=a, sr=sr, hyp=hyp, dit=dit, graine=graine, pause=pause_ms)
             if not diffs or sc >= 0.985:
                 break
         ancien = rapport.get(str(i))
