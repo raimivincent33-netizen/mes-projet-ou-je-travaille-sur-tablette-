@@ -1,7 +1,7 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, CalculateMetadataFunction, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { Animation3D, Animation3DProps, imageImpactCarnet, planifier, REPERES_CARNET, Theme, totalImages } from "./styles/animation-3d";
+import { AbsoluteFill, CalculateMetadataFunction, interpolate, random, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { Animation3D, Animation3DProps, Etincelle, imageImpactCarnet, planifier, REPERES_CARNET, Theme, totalImages } from "./styles/animation-3d";
 import { VOIX } from "./pubia/minutage";
 
 // Pub TikTok (9:16, ~30 s) de l'e-book « Pub IA à 0 € », dans le style Animation 3D.
@@ -179,8 +179,19 @@ export const PubIA: React.FC = () => {
   }
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `translate(${sx}px, ${sy}px) scale(${1.02 + pulse * 0.018})` }}>
+      <AbsoluteFill style={{ transform: `translate(${sx}px, ${sy}px) scale(${1.025 + pulse * 0.018 + Math.sin(frame / 50) * 0.008})` }}>
         <Animation3D {...PUBIA_PROPS} />
+      </AbsoluteFill>
+      {/* Étincelles colorées qui montent : un fil visuel commun à toutes les scènes, et jamais d'image figée */}
+      <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen" }}>
+        {new Array(16).fill(0).map((_, i) => {
+          const sec = frame / FPS;
+          const couleurs = Object.values(P);
+          const x = random(`px${i}`) * 1080 + Math.sin(sec * 0.7 + i) * 30;
+          const y = ((random(`py${i}`) * 1920 - sec * (60 + random(`pv${i}`) * 90)) % 1920 + 1920) % 1920;
+          const sc = 0.5 + 0.5 * Math.sin(sec * (2 + random(`ps${i}`) * 3) + i);
+          return <Etincelle key={i} x={x} y={y} taille={(18 + random(`pt${i}`) * 34) * (0.6 + sc * 0.4)} couleur={couleurs[i % couleurs.length]} opacite={0.25 + sc * 0.4} rotation={sec * 25 + i * 40} />;
+        })}
       </AbsoluteFill>
       <Audio src={staticFile("sons/musique.wav")} volume={volumeMusique} />
       {bruitages().map((s, i) => (

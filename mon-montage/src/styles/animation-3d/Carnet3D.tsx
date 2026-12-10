@@ -116,7 +116,7 @@ const Scene: React.FC<{ duree: number; theme: Theme; tex: THREE.Texture[]; spira
       <CameraZ z={camZ} />
       <group
         position={[interpolate(ouvre, [0, 1], [-PW / 2, 0]), y, 0]}
-        rotation={[-0.32 + Math.sin(sec * 1.1) * 0.03, Math.sin(sec * 0.8) * 0.06 + (1 - ouvre) * 0.25, 0]}
+        rotation={[-0.32 + Math.sin(sec * 1.1) * 0.05, Math.sin(sec * 0.8) * 0.11 + (1 - ouvre) * 0.25, Math.sin(sec * 0.6) * 0.02]}
         scale={[1 + ecrase * 0.4, 1 - ecrase, 1]}
       >
         {/* Dos du carnet (carton) */}
