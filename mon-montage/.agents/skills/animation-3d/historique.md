@@ -8,5 +8,6 @@
 | PulseGym (salle de sport, test) | montage, compteur, notifications, tunnel, fin | flash, ciseaux, vhs, coupe | plongée, curseur, mots, téléphone, texte clavier |
 | Test-Globe (essai) | compteur, notifications | globe | - |
 | Test-Particules (essai) | particules | - | - |
+| ForgeClub (salle inventée, montée avec High Energy + Product Launch Motion + Launch Video, gym-v2/4-combo) | cartes, particules | coupe (flashs côté HTML) | motsParDessus sur les cartes (« ta salle. »), texte particules « FORGE CLUB », fps 30 |
 
-Jamais encore utilisés dans une vraie vidéo : **cartes**, **particules**, transition **globe**, `motsParDessus` sur une autre scène que le tunnel, montage **sans** plongée, tunnel **sans** téléphone.
+Jamais encore utilisés dans une vraie vidéo : transition **globe**, montage **sans** plongée, tunnel **sans** téléphone. (Cartes, particules et `motsParDessus` hors tunnel : utilisés dans ForgeClub.)

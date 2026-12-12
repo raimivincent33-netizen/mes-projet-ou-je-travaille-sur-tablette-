@@ -8,6 +8,7 @@ import { YouTubePub } from "./YouTubePub";
 import { YouTubeTunnel } from "./YouTubeTunnel";
 import { Animation3D, calculerAnimation3D, THEME_YOUTUBE } from "./styles/animation-3d";
 import { PULSE_GYM } from "./PulseGym";
+import { FORGE_CARTES, FORGE_PARTICULES } from "./ForgeClub";
 import { calculerPubIA, PubIA } from "./PubIA";
 import { TestStudio } from "./pubia/TestStudio";
 import { calculerPubIA2, PubIA2 } from "./PubIA2";
@@ -145,6 +146,9 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           defaultProps={PULSE_GYM}
         />
+        {/* FORGE CLUB : plans 3D montés avec les parties HTML (gym-v2/4-combo) */}
+        <Composition id="ForgeClub-Cartes" component={Animation3D} calculateMetadata={calculerAnimation3D} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={FORGE_CARTES} />
+        <Composition id="ForgeClub-Particules" component={Animation3D} calculateMetadata={calculerAnimation3D} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={FORGE_PARTICULES} />
         {/* Essai de l'effet logo en particules */}
         <Composition
           id="Test-Particules"

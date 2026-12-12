@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FORGE CLUB — Combo (High Energy × Launch Motion × Launch Video × Animation 3D)</title>
+<style>
+/*FONTS*/
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { background:#000; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:#0B0B10; color:#F4F4F0;
+         font-family:"Inter Display","Inter",sans-serif; }
+.L { position:absolute; inset:0; }
+.a { position:absolute; white-space:nowrap; }
+.mono { font-family:"JetBrains Mono",monospace; }
+.serif { font-family:"Instrument Serif",serif; font-style:italic; font-weight:400; }
+.black { font-weight:900; letter-spacing:-0.05em; line-height:.86; }
+#grid { background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:90px 90px; }
+#vig { background:radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.45) 100%); pointer-events:none; }
+#grain { opacity:.07; mix-blend-mode:overlay; background-size:256px 256px; pointer-events:none; }
+#hud { pointer-events:none; font-family:"JetBrains Mono",monospace; font-size:22px; letter-spacing:.12em; opacity:.6; }
+.br { position:absolute; width:56px; height:56px; border-color:currentColor; border-style:solid; }
+#rec { display:inline-block; width:14px; height:14px; border-radius:50%; background:#FF3B30; margin-right:12px; vertical-align:1px; }
+#shape { position:absolute; overflow:hidden; }
+.c { position:absolute; left:0; top:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.cur { position:absolute; left:0; top:0; }
+.pill { position:absolute; left:30px; top:52px; padding:8px 18px; border-radius:20px; font:700 24px "Inter Display",sans-serif; }
+.step { display:flex; align-items:center; gap:30px; height:150px; border-bottom:2px solid rgba(255,255,255,.08); }
+.num { width:76px; height:76px; border-radius:50%; background:#C8FF2E; color:#0B0B10; display:flex; align-items:center; justify-content:center; font:700 26px "JetBrains Mono",monospace; flex:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid" class="L"></div>
+  <div id="lab" class="a mono" style="font-size:26px;letter-spacing:.16em;color:#C8FF2E;left:90px;top:1000px"></div>
+
+  <!-- LA forme (Product Launch Motion) -->
+  <div id="shape">
+    <div class="c" id="k0" style="font-size:56px;font-weight:900;letter-spacing:-.02em;color:#0B0B10">Commencer</div>
+    <div class="c" id="k1" style="justify-content:flex-start;padding:0 56px;font-size:50px;font-weight:600"><svg width="46" height="46" viewBox="0 0 46 46" style="margin-right:26px;flex:none"><circle cx="19" cy="19" r="14" fill="none" stroke="#8D8D86" stroke-width="5"/><path d="M30 30 L42 42" stroke="#8D8D86" stroke-width="5" stroke-linecap="round"/></svg><span id="typed"></span><span id="caret" style="width:4px;height:56px;background:#C8FF2E;margin-left:4px"></span></div>
+    <div class="c" id="k2" style="flex-direction:column;align-items:stretch;justify-content:flex-start;padding:52px 48px">
+      <div class="mono" style="font-size:24px;letter-spacing:.16em;color:#8D8D86;margin-bottom:26px">DEMAIN · MATIN</div><div id="slots"></div></div>
+    <div class="c" id="k3" style="justify-content:space-between;padding:0 56px">
+      <div><div style="font-size:48px;font-weight:800">Rappel</div><div class="mono" style="font-size:28px;color:#8D8D86;margin-top:6px">06:45 · la veille</div></div>
+      <div id="tg" style="position:relative;width:168px;height:96px;border-radius:48px"><div id="kn" style="position:absolute;top:10px;height:76px;border-radius:38px;background:#fff"></div></div></div>
+    <div class="c" id="k4"><svg width="200" height="200" viewBox="0 0 200 200"><path id="chk" d="M50 104 L86 140 L152 66" fill="none" stroke="#0B0B10" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="190"/></svg></div>
+    <div class="c" id="k5" style="justify-content:flex-start;padding:0 30px;gap:24px;color:#0B0B10">
+      <div style="width:80px;height:80px;border-radius:50%;background:#C8FF2E;flex:none;display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 40 40"><path d="M9 21 L17 29 L31 12" fill="none" stroke="#0B0B10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div style="font-size:40px;font-weight:800">HIIT réservé</div><div class="mono" style="font-size:24px;color:#55554F;margin-top:4px">Demain 07:00 · Salle A</div></div></div>
+    <div class="c" id="k6" style="flex-direction:column;align-items:stretch;justify-content:center;padding:0 56px">
+      <div class="mono" style="font-size:24px;letter-spacing:.16em;color:#8D8D86;margin-bottom:14px">COMMENT ÇA MARCHE</div>
+      <div class="step" id="st0"><div class="num">01</div><div style="font-size:52px;font-weight:800">Réserve dans l'app</div></div>
+      <div class="step" id="st1"><div class="num">02</div><div style="font-size:52px;font-weight:800">Viens à l'heure</div></div>
+      <div class="step" id="st2" style="border:none"><div class="num">03</div><div style="font-size:52px;font-weight:800">Progresse</div></div></div>
+    <div class="c" id="k7" style="flex-direction:column;color:#0B0B10">
+      <div class="mono" style="font-size:26px;letter-spacing:.18em;font-weight:700">OUVERT 7J/7</div>
+      <div id="clock" style="font-family:'JetBrains Mono',monospace;font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:1.1">06:00</div>
+      <div class="mono" style="font-size:26px;letter-spacing:.18em;font-weight:700">DE 06H À 23H</div></div>
+    <div class="c" id="k8"><svg width="300" height="300" viewBox="0 0 300 300"><path d="M95 70 H215 V112 H140 V135 H200 V175 H140 V230 H95 Z" fill="#0B0B10"/></svg></div>
+  </div>
+
+  <div id="pat" class="L"></div>
+  <!-- phrase de Launch Video, en typo cinétique High Energy -->
+  <div id="t1" class="a black" style="left:0;width:1080px;text-align:center;top:820px;font-size:190px;color:#0B0B10">Ton corps,</div>
+  <div id="t2" class="a black" style="left:0;width:1080px;text-align:center;top:820px;font-size:170px;color:#C8FF2E">ton rythme,</div>
+  <svg id="w4box" class="a" style="left:0;top:560px" width="1080" height="400"><text id="w4" x="540" y="260" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="200" fill="none" stroke="#C8FF2E" stroke-width="4">sans excuses.</text></svg>
+  <div id="kick" class="a mono" style="left:90px;top:330px;font-size:28px;letter-spacing:.2em;color:#C8FF2E"></div>
+  <div id="head" class="a serif" style="left:0;width:1080px;text-align:center;top:1180px;font-size:110px;color:#EDEBE4">c'est <span style="color:#C8FF2E">calé.</span></div>
+
+  <!-- fin : High Energy + appel à l'action Launch Video -->
+  <div id="s8" class="L">
+    <div id="endname" class="a black" style="left:0;width:1080px;text-align:center;top:990px;font-size:158px">FORGE CLUB<span style="display:inline-block;width:36px;height:36px;border-radius:50%;background:#C8FF2E;margin-left:10px"></span></div>
+    <div id="endtag" class="a serif" style="left:0;width:1080px;text-align:center;top:1160px;font-size:84px;color:#EDEBE4">le club qui te pousse</div>
+    <div id="cta" class="a" style="left:150px;top:1330px;width:780px;height:140px;border-radius:70px;background:#C8FF2E;color:#0B0B10;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;letter-spacing:-.02em">Réserve dans l'app Forge</div>
+    <div id="endtype" class="a mono" style="left:0;width:1080px;text-align:center;top:1530px;font-size:30px;letter-spacing:.24em;color:#C8FF2E"></div>
+  </div>
+
+  <svg id="trail" class="a" width="1080" height="1920" style="left:0;top:0"></svg>
+  <div id="cu" class="cur"><svg width="64" height="74" viewBox="0 0 70 80"><path d="M6 4 L6 62 L22 48 L34 74 L46 68 L34 43 L56 42 Z" fill="#F4F4F0" stroke="#0B0B10" stroke-width="4" stroke-linejoin="round"/></svg><div class="pill" style="background:#F4F4F0;color:#0B0B10">Toi</div></div>
+  <div id="ca" class="cur"><svg width="64" height="74" viewBox="0 0 70 80"><path d="M6 4 L6 62 L22 48 L34 74 L46 68 L34 43 L56 42 Z" fill="#C8FF2E" stroke="#0B0B10" stroke-width="4" stroke-linejoin="round"/></svg><div class="pill" style="background:#C8FF2E;color:#0B0B10">Coach</div></div>
+  <div id="rip" class="a" style="border-radius:50%;border:5px solid #C8FF2E"></div>
+
+  <div id="vig" class="L"></div>
+  <div id="grain" class="L"></div>
+  <div id="hud" class="L">
+    <div class="br" style="left:48px;top:48px;border-width:3px 0 0 3px"></div><div class="br" style="right:48px;top:48px;border-width:3px 3px 0 0"></div>
+    <div class="br" style="left:48px;bottom:48px;border-width:0 0 3px 3px"></div><div class="br" style="right:48px;bottom:48px;border-width:0 3px 3px 0"></div>
+    <div class="a" style="left:120px;top:66px">FORGE CLUB</div>
+    <div id="hsc" class="a" style="right:120px;top:66px"></div>
+    <div id="hlab" class="a" style="left:120px;bottom:66px"></div>
+    <div class="a" style="right:120px;bottom:66px"><span id="rec"></span><span id="htc"></span></div>
+  </div>
+  <div id="flash" class="L" style="background:#fff"></div>
+  <div id="hole" class="L" style="background:#0B0B10"></div>
+</div>
+<!--LIB-->
+<script>
+/* BEAT SHEET — 128 BPM, B = 0.46875 s, 80 temps = 37,5 s
+   Squelette : Launch Video (phrase découpée, produit, vérification, comment ça marche, chiffre, appel à l'action)
+   Habillage : High Energy (HUD caméra, typo cinétique, flashs, son calé au temps)
+   Produit   : Product Launch Motion (UNE forme qui se transforme, curseurs Toi → Coach, ressorts)
+   3D        : Animation 3D (Remotion) — cartes qui se retournent (b14–22) et logo en particules (b54–68),
+               incrustés au montage (ffmpeg) : ici ces fenêtres sont noires.
+   b0–5    point citron → ligne + label → bouton « Commencer »                     | pad, riser
+   b7      « Toi » clique → la forme inonde l'écran                                  | click, impact b8
+   b10     « Ton corps, » (encre sur citron)                                         | blip
+   b12     « ton rythme, » (citron sur noir, motif)                                  | blip, flash b13.8
+   b14–22  [3D] mur de cartes → affiche FORGE CLUB, « ta salle. » traverse            | whooshs
+   b22     la forme se resserre en point, « sans excuses. » s'écrit                   | keys
+   b25–30  point → recherche, frappe « HIIT demain 7h »                              | breakdown, touches
+   b30–34  → créneaux, clic 07:00 b32.5                                              | click
+   b34–38  → Rappel, bascule b36 → check (DROP b38)                                  | roulement, DROP
+   b39.5   « Coach » clique → île « HIIT réservé », « c'est calé. »                  | chime
+   b44–48  → comment ça marche, 3 étapes sur le temps                                | thump ×3
+   b48–52  → horloge 06:00 → 23:00                                                   | ticks
+   b52.6   → point, flash b54
+   b54–68  [3D] galaxie → logo F → explosion (≈28,86 s) → FORGE CLUB                 | impact
+   b68–80  logo qui claque, nom, serif, bouton d'appel (≥ 3 s), ligne tapée          | impact + résonance
+*/
+const BPM = 128, B = 60 / BPM, DUR = 80 * B;
+window.VIDEO = { w: 1080, h: 1920, duration: DUR };
+window.HOLES = [[14, 22], [54, 68]].map(([a, z]) => [a * B, z * B]);   // fenêtres 3D (secondes)
+const bt = b => b * B;
+const LIME = '#C8FF2E', INK = '#0B0B10', CREAM = '#EDEBE4', GLASS = '#1A1A22';
+
+const SLOTS = [['07:00', 'HIIT · Coach Sam', 'Salle A'], ['07:45', 'HIIT express · Coach Léa', 'Salle B'], ['08:30', 'HIIT + core · Coach Sam', 'Salle A']];
+$('slots').innerHTML = SLOTS.map((s, i) => `<div id="sl${i}" style="display:flex;align-items:center;gap:30px;height:150px;border-radius:34px;padding:0 34px;margin-bottom:20px;background:rgba(255,255,255,.06)">
+  <div class="mono" style="font-size:42px;font-weight:700">${s[0]}</div><div><div style="font-size:36px;font-weight:700">${s[1]}</div><div style="font-size:26px;color:#8D8D86;margin-top:4px">${s[2]}</div></div></div>`).join('');
+let PAT = ''; for (let r = 0; r < 14; r++) PAT += `<div class="a black" style="left:${(r % 2) * -260 - 60}px;top:${r * 150 - 40}px;font-size:150px;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.22)">RYTHME. RYTHME. RYTHME.</div>`;
+$('pat').innerHTML = PAT;
+const GRAIN = makeGrain(31, 6);
+const w4len = 2600; $('w4').setAttribute('stroke-dasharray', w4len);
+const TYPED = 'HIIT demain 7h', ENDTXT = '@FORGECLUB · OUVERTURE 2026';
+const SCENES = [[0, 10, 'OUVERTURE'], [10, 14, 'TYPO CINÉTIQUE'], [14, 22, '3D · CARTES'], [22, 25, 'TYPO CINÉTIQUE'], [25, 38, 'PRODUIT'],
+                [38, 44, 'VÉRIFIÉ'], [44, 48, 'COMMENT ÇA MARCHE'], [48, 54, 'HORAIRES'], [54, 68, '3D · PARTICULES'], [68, 80, 'FIN']];
+
+const K = [
+  [0.5, 540, 960, 22, 22, 11, 18, .6],
+  [3, 540, 960, 900, 6, 3, 9, 1],
+  [5, 540, 960, 560, 150, 75, 14, .8],
+  [7.4, 540, 960, 1080, 1920, 0, 9, 1],
+  [22.1, 540, 960, 24, 24, 12, 10, .9],
+  [25, 540, 960, 900, 150, 75, 12, .86],
+  [30, 540, 1000, 900, 620, 56, 13, .86],
+  [34, 540, 1000, 760, 210, 105, 13, .86],
+  [37.6, 540, 1000, 300, 300, 150, 14, .8],
+  [39.6, 540, 420, 720, 150, 75, 13, .82],
+  [44, 540, 1000, 900, 640, 56, 13, .86],
+  [48, 540, 960, 640, 640, 320, 13, .86],
+  [52.6, 540, 960, 24, 24, 12, 12, .9],
+  [67.9, 540, 740, 300, 300, 72, 18, .62],
+];
+const tr = i => track(i === 3 || i === 4 ? 0 : K[0][i], K.map(k => [bt(k[0]) - 0.1, k[i], k[6], k[7]]));
+const SX = tr(1), SY = tr(2), SW = tr(3), SH = tr(4), SR = tr(5);
+function shapeColor(b) {
+  if (b < 12) return LIME; if (b < 14) return INK; if (b < 25) return LIME;
+  if (b < 37.5) return GLASS; if (b < 39.6) return LIME; if (b < 44) return '#F4F4F0'; if (b < 48) return GLASS; return LIME;
+}
+const WIN = [['k0', 5.2, 7.3], ['k1', 25.4, 29.9], ['k2', 30.3, 33.9], ['k3', 34.3, 37.4], ['k4', 37.7, 39.5], ['k5', 40.1, 43.9], ['k6', 44.3, 47.9], ['k7', 48.3, 52.4], ['k8', 68.1, null]];
+
+const YOU = [[4.4, 1100, 1500], [6.2, 640, 990], [7.4, 640, 990], [8.4, 1150, 1700], [28, 1150, 1700], [31.5, 700, 868], [32.8, 700, 868], [35, 790, 1010], [36.4, 790, 1010], [37.8, 1150, 1800]];
+const COACH = [[37.4, -100, 800], [38.8, 560, 1030], [39.7, 560, 1030], [41.6, 830, 450], [43.6, 830, 450], [45.2, 760, 1120], [47.4, 760, 1120], [48.6, 1200, 1500]];
+const mk = keys => [kf(keys.map(k => [bt(k[0]), k[1]])), kf(keys.map(k => [bt(k[0]), k[2]]))];
+const [YX, YY] = mk(YOU), [AX, AY] = mk(COACH);
+const CLY = [7, 32.5, 36], CLA = [39.5];
+
+function seek(t) {
+  t = clamp(t, 0, DUR - 1e-4); const b = t / B;
+  const inHole = (b >= 14 && b < 22) || (b >= 54 && b < 68);
+  show($('hole'), inHole);
+  // ----- forme
+  const pulse = 1 + 0.35 * Math.exp(-(((b - 1) * 4) ** 2)) + 0.35 * Math.exp(-(((b - 2) * 4) ** 2));
+  const wob = b > 4 && b < 5.5 ? Math.sin((b - 4) * Math.PI * 4) * Math.exp(-(b - 4) * 3) * 22 : 0;
+  let w = Math.max(0, SW(t)), h = Math.max(0, SH(t));
+  if (b < 3) { w *= pulse; h *= pulse; }
+  const r = Math.min(Math.max(0, SR(t)), Math.min(w, h) / 2), sh = $('shape');
+  sh.style.left = (SX(t) - w / 2) + 'px'; sh.style.top = (SY(t) - h / 2 + wob) + 'px';
+  sh.style.width = w + 'px'; sh.style.height = h + 'px'; sh.style.borderRadius = r + 'px';
+  sh.style.background = shapeColor(b);
+  sh.style.border = (b >= 25 && b < 37.5) || (b >= 44 && b < 48) ? '2px solid rgba(255,255,255,.1)' : 'none';
+  let sc = 1; for (const c of [7, 36]) sc -= 0.07 * Math.exp(-(((t - bt(c)) / 0.07) ** 2));
+  if (b >= 67.9) { const k = spring(t - bt(67.9), 18, 0.62); sc *= 1.25 - 0.25 * k; sh.style.transform = `scale(${sc}) rotate(${(1 - k) * -8}deg)`; }
+  else sh.style.transform = `scale(${sc})`;
+  for (const [id, a, e] of WIN) { const el = $(id), v = vis(t, bt(a), e == null ? null : bt(e) - 0.1, 0.12);
+    if (!show(el, v.o > 0.005)) continue; el.style.opacity = v.o; el.style.filter = v.b > .3 ? `blur(${v.b}px)` : 'none'; el.style.transform = `translateY(${v.dy * .6}px)`; }
+  const lab = 'forge club / ouverture — 2026', n0 = Math.floor(clamp((b - 3.2) / 1.6) * lab.length);
+  show($('lab'), b > 3 && b < 5.2); $('lab').textContent = lab.slice(0, n0); $('lab').style.opacity = 1 - seg(b, 4.8, 5.2);
+  $('typed').textContent = TYPED.slice(0, Math.floor(clamp((b - 26) / 3) * TYPED.length));
+  $('caret').style.opacity = (Math.floor(b * 2) % 2 || (b > 26 && b < 29)) ? 1 : 0;
+  SLOTS.forEach((_, i) => { const el = $('sl' + i), v = vis(t, bt(30.6 + i * 0.4), null); el.style.opacity = v.o; el.style.transform = `translateY(${v.dy * 2}px)`;
+    const sel = i === 0 ? clamp((b - 32.5) * 4) : 0; el.style.background = sel ? `rgba(200,255,46,${0.2 + 0.8 * sel})` : 'rgba(255,255,255,.06)'; el.style.color = sel > .5 ? INK : '#F4F4F0'; });
+  const tg = bt(36), L = lerp(10, 82, spring(t - tg, 15, 0.9)), Rr = lerp(86, 158, spring(t - tg, 34, 0.9));
+  $('kn').style.left = L + 'px'; $('kn').style.width = (Rr - L) + 'px'; $('tg').style.background = t > tg + 0.04 ? LIME : 'rgba(255,255,255,.18)';
+  $('chk').setAttribute('stroke-dashoffset', 190 * (1 - ease(seg(b, 37.9, 38.6))));
+  [0, 1, 2].forEach(i => { const k = spring(t - bt(45 + i * 0.75), 20, 0.7), el = $('st' + i); el.style.opacity = clamp(k * 1.5); el.style.transform = `translateX(${(1 - k) * 120}px)`; });
+  const hk = ease(seg(b, 48.6, 51.2)), mins = Math.round(lerp(360, 1380, hk) / 5) * 5;
+  $('clock').textContent = String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+
+  // ----- fond, motif, typo
+  $('grid').style.opacity = (b < 7.5 || (b >= 22 && b < 68) || b >= 68) ? 1 : 0;
+  $('grid').style.transform = `translateY(${(t * 30) % 90}px)`;
+  const land = (el, b0, dx) => { const k = spring(t - bt(b0), 20, 0.62), e = clamp(k * 1.3);
+    el.style.transform = `translateX(${(1 - k) * dx}px) scale(${0.9 + 0.1 * k})`; el.style.filter = e < .98 ? `blur(${(1 - e) * 22}px)` : 'none'; el.style.opacity = e; };
+  if (show($('t1'), b >= 10 && b < 12)) land($('t1'), 10, -500);
+  if (show($('t2'), b >= 12 && b < 14)) land($('t2'), 12, 500);
+  if (show($('pat'), b >= 12 && b < 14)) $('pat').style.transform = `translateX(${-(t - bt(12)) * 160}px)`;
+  if (show($('w4box'), b >= 22.4 && b < 25.4)) {
+    $('w4').setAttribute('stroke-dashoffset', w4len * (1 - ease(seg(b, 22.5, 24.2))));
+    $('w4').setAttribute('fill', `rgba(200,255,46,${ease(seg(b, 24, 24.6))})`);
+    $('w4box').style.opacity = 1 - seg(b, 25, 25.4);
+  }
+  const kk = b >= 25 && b < 38 ? 'RÉSERVE EN 3 GESTES' : b >= 44 && b < 52.5 ? (b < 48 ? 'SIMPLE.' : 'TOUJOURS OUVERT.') : '';
+  show($('kick'), !!kk); $('kick').textContent = kk;
+  if (kk) applyVis($('kick'), vis(t, bt(b < 44 ? 25.3 : b < 48 ? 44.2 : 48.2), null));
+  if (show($('head'), b >= 40 && b < 44)) applyVis($('head'), vis(t, bt(40.4), bt(43.6), .2));
+  // flashs blancs (entrée des plans 3D et de la fin)
+  let fl = 0; for (const c of [14, 68]) { const d = b - c; if (d > -0.35 && d < 0.6) fl = Math.max(fl, d < 0 ? (d + 0.35) / 0.35 : 1 - d / 0.6); }
+  { const d = b - 22; if (d >= 0 && d < 0.5) fl = Math.max(fl, 1 - d / 0.5); }
+  show($('flash'), fl > 0.01); $('flash').style.opacity = fl;
+
+  // ----- fin
+  if (show($('s8'), b >= 68.2)) {
+    applyVis($('endname'), vis(t, bt(68.6), null));
+    applyVis($('endtag'), vis(t, bt(69.4), null));
+    const c = spring(t - bt(70.5), 16, 0.7); $('cta').style.opacity = clamp(c * 2); $('cta').style.transform = `scale(${0.85 + 0.15 * c})`;
+    const n = Math.floor(clamp((b - 72) / 2.6) * ENDTXT.length);
+    $('endtype').textContent = ENDTXT.slice(0, n) + (b > 72 && Math.floor(b * 2) % 2 ? '▍' : ' ');
+  }
+  // ----- curseurs
+  const drawCur = (el, X, Y, clicks, a, z) => {
+    if (!show(el, t >= bt(a) && t <= bt(z))) return;
+    const x = X(t), y = Y(t), vx = (x - X(t - 0.02)) / 0.02;
+    let pr = 1; for (const c of clicks) pr -= 0.16 * Math.exp(-(((t - bt(c)) / 0.045) ** 2));
+    el.style.transform = `translate(${x}px,${y}px) rotate(${clamp(-vx * 0.0045, -14, 14)}deg) scale(${pr * spring(t - bt(a), 14, .8)})`;
+    el.querySelector('.pill').style.transform = `translateX(${clamp(-vx * 0.012, -40, 40)}px)`;
+  };
+  show($('cu'), false);
+  if (b < 9) drawCur($('cu'), YX, YY, CLY, 4.4, 8.4); else if (b >= 28) drawCur($('cu'), YX, YY, CLY, 28, 37.8);
+  drawCur($('ca'), AX, AY, CLA, 37.4, 48.6);
+  let rip = null; for (const [c, X, Y] of [...CLY.map(c => [c, YX, YY]), ...CLA.map(c => [c, AX, AY])]) { const dt = t - bt(c); if (dt >= 0 && dt < 0.4) rip = [dt, X(bt(c)), Y(bt(c))]; }
+  if (show($('rip'), !!rip)) { const [dt, x, y] = rip, rr = 10 + dt * 160, e = $('rip'); e.style.left = (x - rr) + 'px'; e.style.top = (y - rr) + 'px'; e.style.width = e.style.height = 2 * rr + 'px'; e.style.opacity = 1 - dt / 0.4; }
+  let path = '';
+  if (b > 37.4 && b < 48.6) { const pts = []; for (let k = 0; k <= 20; k++) { const tt = t - k * 0.009; pts.push([AX(tt), AY(tt)]); }
+    const sp = Math.hypot(pts[0][0] - pts[20][0], pts[0][1] - pts[20][1]) / 0.18, al = clamp((sp - 500) / 2500);
+    if (al > 0) for (let k = 0; k < 20; k++) path += `<line x1="${pts[k][0] + 8}" y1="${pts[k][1] + 8}" x2="${pts[k + 1][0] + 8}" y2="${pts[k + 1][1] + 8}" stroke="rgba(200,255,46,${al * (1 - k / 20)})" stroke-width="${14 * (1 - k / 20)}" stroke-linecap="round"/>`; }
+  $('trail').innerHTML = path;
+  // ----- HUD
+  const si = SCENES.findIndex(([a, z]) => b >= a && b < z);
+  $('hud').style.color = (b >= 7.6 && b < 12) ? INK : '#F4F4F0';
+  $('hsc').textContent = `SCÈNE ${String(si + 1).padStart(2, '0')} / ${SCENES.length}`; $('hlab').textContent = SCENES[Math.max(0, si)][2];
+  const fr = Math.floor(t * 30); $('htc').textContent = `00:${String(Math.floor(t)).padStart(2, '0')}:${String(fr % 30).padStart(2, '0')}`;
+  $('rec').style.opacity = Math.floor(b) % 2 ? .3 : 1;
+  $('grain').style.backgroundImage = `url(${GRAIN[Math.floor(t * 24) % GRAIN.length]})`;
+}
+window.seek = seek;
+
+window.buildAudio = async ctx => {
+  const S = Synth(ctx), M = S.music, at = b => b * B;
+  const roots = [45, 41, 48, 43], chords = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
+  S.pad(at(0), chords[0].map(NOTE), at(8), 0.05, M, 900);
+  for (let bb = 0; bb < 80; bb++) {
+    const ci = Math.floor(bb / 8) % 4, k = bb % 4;
+    if (bb < 8) { if (k === 2) S.hat(at(bb + 0.5), 0.05); continue; }
+    if (bb >= 76) continue;
+    if ((bb >= 22 && bb < 38) || (bb >= 62 && bb < 68)) {   // respirations : demi-tempo + plucks
+      if (k === 0) S.kick(at(bb), 0.55);
+      S.hat(at(bb + 0.5), 0.05);
+      S.pluck(at(bb + 0.5), NOTE(chords[ci][k % 3] + 12), 0.05, M, k % 2 ? .3 : -.3);
+      if (bb >= 30 && bb < 38 && k % 2) S.bass(at(bb), NOTE(roots[ci]), B * 0.9, 0.2);
+      if (k === 0 && bb % 8 === 6) S.pad(at(bb), chords[ci].map(NOTE), at(8), 0.03, M, 1400);
+      continue;
+    }
+    if (bb >= 52 && bb < 54) continue;   // coupure avant les particules
+    S.kick(at(bb), 0.95);
+    if (k === 1 || k === 3) S.clap(at(bb), 0.42);
+    if (bb >= 14) { S.hat(at(bb + 0.5), 0.09); S.hat(at(bb + 0.25), 0.04); S.hat(at(bb + 0.75), 0.04); } else S.hat(at(bb + 0.5), 0.07);
+    S.bass(at(bb + 0.5), NOTE(roots[ci]), B * 0.45, 0.32);
+    if (bb >= 38 && k % 2 === 0) S.pluck(at(bb + 0.75), NOTE(chords[ci][(bb + k) % 3] + 12), 0.06, M, k ? .3 : -.3);
+    if (k === 0 && bb % 8 === 0) S.pad(at(bb), chords[ci].map(NOTE), at(8), 0.03, M, 1600);
+  }
+  for (let x = 34; x < 38; x += (x < 36 ? 0.25 : 0.125)) S.snare(at(x), 0.12 + 0.2 * (x - 34) / 4);
+  S.riser(at(34), at(38), 0.28); S.impact(at(38), 0.85); S.chime(at(38), NOTE(81), 0.08, S.sfx, 1.6);
+  S.pad(at(68), chords[0].map(NOTE), at(12), 0.06, M, 1400);
+  // effets
+  S.riser(at(4), at(8), 0.22); S.click(at(7), 0.26); S.whoosh(at(7.2), 0.45, 0.25); S.impact(at(8), 0.8);
+  S.whoosh(at(10) - 0.12, 0.2, 0.18, S.sfx, -.4); S.blip(at(10), NOTE(76), 0.1);
+  S.whoosh(at(12) - 0.12, 0.2, 0.18, S.sfx, .4); S.blip(at(12), NOTE(79), 0.1);
+  S.riser(at(12.5), at(14), 0.2); S.impact(at(14), 0.6);
+  for (let i = 0; i < 6; i++) S.whoosh(at(15.2 + i * 0.6), 0.25, 0.08, S.sfx, (i % 2 ? .5 : -.5));   // cartes qui se retournent
+  S.thump(at(20), 0.3); S.whoosh(at(21.4), 0.5, 0.2); S.impact(at(22), 0.5);
+  for (let i = 0; i < 10; i++) S.key(at(22.5 + i * 0.17), 0.05);
+  for (let i = 0; i < TYPED.length; i++) S.key(at(26) + i * (at(3) / TYPED.length), 0.09);
+  S.whoosh(at(30) - 0.15, 0.35, 0.2); S.click(at(32.5), 0.26); S.whoosh(at(34) - 0.15, 0.3, 0.16);
+  S.click(at(36), 0.26); S.blip(at(36.05), 1600, 0.06);
+  S.click(at(39.5), 0.26); S.whoosh(at(39.5), 0.4, 0.2); S.chime(at(40.2), NOTE(88), 0.09);
+  S.whoosh(at(44) - 0.15, 0.3, 0.16); [45, 45.75, 46.5].forEach(x => S.thump(at(x), 0.4));
+  for (let i = 0; i < 11; i++) S.blip(at(48.6 + i * 0.24), 900 + i * 60, 0.035);
+  S.whoosh(at(52.4), 0.5, 0.2); S.riser(at(52), at(54), 0.26);
+  S.pad(at(54), [45, 52, 57, 64].map(NOTE), at(8), 0.06, M, 1100);   // galaxie
+  S.riser(at(57), 28.857 - 0.02, 0.22); S.impact(28.857, 1.0); S.chime(28.857, NOTE(76), 0.08, S.sfx, 2);  // explosion des particules
+  S.whoosh(at(65), 0.8, 0.18);
+  S.riser(at(66), at(68), 0.26); S.impact(at(68), 0.9); S.chime(at(68), NOTE(69), 0.12, S.sfx, 3);
+  S.blip(at(70.5), 1400, 0.06);
+  for (let i = 0; i < ENDTXT.length; i++) S.key(at(72) + i * (at(2.6) / ENDTXT.length), 0.05);
+};
+startPreview();
+</script>
+</body>
+</html>
