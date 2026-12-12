@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FORGE CLUB — motion 36 s</title>
+<style>
+  :root { --bg:#0B0B0C; --text:#F4F4F0; --mute:#8D8D86; --acc:#C8FF2E; --glass:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--bg);
+           font-family:"Inter Display","Inter",system-ui,sans-serif; color:var(--text); }
+  .abs { position:absolute; }
+  .sec { position:absolute; inset:0; will-change:transform,opacity,filter; }
+  .h { font-weight:800; letter-spacing:-0.045em; line-height:.92; }
+  .lbl { font-family:"JetBrains Mono",monospace; font-size:26px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); }
+  .glass { background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+           border:1.5px solid var(--line); border-radius:44px;
+           box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+           backdrop-filter:blur(30px); }
+  .acc { color:var(--acc); }
+  /* fond */
+  #blobA,#blobB { border-radius:50%; filter:blur(120px); }
+  #blobA { width:900px; height:900px; background:rgba(200,255,46,.10); }
+  #blobB { width:700px; height:700px; background:rgba(120,140,255,.08); }
+  #grain { inset:0; opacity:.06; background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); mix-blend-mode:overlay; }
+  #bar { height:14px; background:var(--acc); border-radius:7px; }
+  /* B2 cartes */
+  .card { width:440px; height:520px; padding:44px; }
+  .card .t { font-size:64px; font-weight:800; letter-spacing:-.03em; margin-top:40px; }
+  .card .d { font-size:30px; color:var(--mute); margin-top:12px; }
+  .ico { height:150px; position:relative; }
+  /* B3 téléphone */
+  #phone { width:760px; height:1080px; left:160px; top:430px; border-radius:90px; padding:70px 56px; }
+  .input { height:124px; border-radius:62px; background:rgba(0,0,0,.35); border:1.5px solid var(--line);
+           display:flex; align-items:center; padding:0 44px; font-size:40px; }
+  .caret { width:4px; height:50px; background:var(--acc); margin-left:4px; }
+  .row { height:170px; border-radius:40px; background:rgba(255,255,255,.05); border:1.5px solid var(--line);
+         display:flex; align-items:center; padding:0 40px; gap:34px; margin-top:26px; }
+  .row .hr { font-family:"JetBrains Mono",monospace; font-size:44px; font-weight:700; }
+  .row .nm { font-size:38px; font-weight:700; }
+  .row .sub { font-size:28px; color:var(--mute); margin-top:6px; }
+  .btn { margin-top:46px; height:130px; border-radius:65px; background:var(--acc); color:#0B0B0C;
+         font-size:44px; font-weight:800; display:flex; align-items:center; justify-content:center; letter-spacing:-.02em; }
+  #cursor { width:64px; height:64px; border-radius:50%; background:rgba(244,244,240,.9); border:4px solid #0B0B0C; }
+  #ripple { width:64px; height:64px; border-radius:50%; border:5px solid var(--acc); }
+  /* B5 étapes */
+  .step { left:200px; display:flex; align-items:center; gap:40px; }
+  .dot { width:72px; height:72px; border-radius:50%; border:4px solid var(--line); background:var(--bg);
+         display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:26px; font-weight:700; }
+  .step .st { font-size:66px; font-weight:800; letter-spacing:-.035em; }
+  .step .sd { font-size:32px; color:var(--mute); margin-top:8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- fond continu -->
+  <div id="blobA" class="abs"></div>
+  <div id="blobB" class="abs"></div>
+  <div id="grain" class="abs"></div>
+  <div id="brandTop" class="abs lbl" style="top:110px;left:90px">Forge Club</div>
+  <div id="timeTop" class="abs lbl" style="top:110px;right:90px">Ouvre bientôt</div>
+
+  <!-- B1 hook -->
+  <section id="b1" class="sec">
+    <div class="abs h" id="b1w1" style="left:90px;top:700px;font-size:220px">Ton</div>
+    <div class="abs h" id="b1w2" style="left:90px;top:900px;font-size:220px">corps,</div>
+  </section>
+
+  <!-- B2 cours -->
+  <section id="b2" class="sec">
+    <div class="abs h" id="b2t" style="left:90px;top:260px;font-size:150px">ton <span class="acc">rythme,</span></div>
+    <div id="b2grid" class="abs" style="left:70px;top:620px;width:940px;height:1100px">
+      <div class="abs card glass" id="c0" style="left:0;top:0">
+        <div class="ico"><div class="abs" id="ic0"></div></div>
+        <div class="t">HIIT</div><div class="d">45 min · intense</div></div>
+      <div class="abs card glass" id="c1" style="left:500px;top:0">
+        <div class="ico"><div class="abs" id="ic1"></div></div>
+        <div class="t">Force</div><div class="d">60 min · charges</div></div>
+      <div class="abs card glass" id="c2" style="left:0;top:580px">
+        <div class="ico"><div class="abs" id="ic2"></div></div>
+        <div class="t">Cardio</div><div class="d">30 min · souffle</div></div>
+      <div class="abs card glass" id="c3" style="left:500px;top:580px">
+        <div class="ico"><div class="abs" id="ic3"></div></div>
+        <div class="t">Mobilité</div><div class="d">40 min · souplesse</div></div>
+    </div>
+  </section>
+
+  <!-- B3 app -->
+  <section id="b3" class="sec">
+    <div class="abs lbl" id="b3l" style="left:90px;top:270px">Réserve en 3 gestes</div>
+    <div id="phone" class="abs glass">
+      <div class="lbl" style="font-size:24px;margin:0 0 30px 10px">Forge · Séances</div>
+      <div class="input"><span id="typed"></span><span class="caret" id="caret"></span></div>
+      <div id="rows">
+        <div class="row" id="r0"><div class="hr acc">07:00</div><div><div class="nm">HIIT</div><div class="sub">Coach Sam · Salle A</div></div></div>
+        <div class="row" id="r1"><div class="hr">07:45</div><div><div class="nm">HIIT express</div><div class="sub">Coach Léa · Salle B</div></div></div>
+        <div class="row" id="r2"><div class="hr">08:30</div><div><div class="nm">HIIT + core</div><div class="sub">Coach Sam · Salle A</div></div></div>
+      </div>
+      <div class="btn" id="btn">Réserver 07:00</div>
+    </div>
+    <div id="ripple" class="abs"></div>
+    <div id="cursor" class="abs"></div>
+  </section>
+
+  <!-- B4 confirmation -->
+  <section id="b4" class="sec">
+    <div class="abs h" id="b4t" style="left:90px;top:330px;font-size:170px">ta <span class="acc">salle.</span></div>
+    <svg class="abs" id="b4svg" style="left:290px;top:760px" width="500" height="500" viewBox="0 0 500 500">
+      <circle cx="250" cy="250" r="210" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/>
+      <circle id="ring" cx="250" cy="250" r="210" fill="none" stroke="#C8FF2E" stroke-width="14" stroke-linecap="round"
+              transform="rotate(-90 250 250)" stroke-dasharray="1319.47" stroke-dashoffset="1319.47"/>
+      <path id="tick" d="M160 255 L225 318 L345 190" fill="none" stroke="#C8FF2E" stroke-width="22" stroke-linecap="round"
+            stroke-linejoin="round" stroke-dasharray="300" stroke-dashoffset="300"/>
+    </svg>
+    <div class="abs" id="b4c" style="left:0;width:1080px;top:1340px;text-align:center">
+      <div style="font-size:72px;font-weight:800;letter-spacing:-.03em">Séance réservée</div>
+      <div class="lbl" style="margin-top:22px;font-size:30px">Demain · 07:00 · HIIT</div>
+    </div>
+  </section>
+
+  <!-- B5 étapes -->
+  <section id="b5" class="sec">
+    <div class="abs h" id="b5t" style="left:90px;top:270px;font-size:130px">Sans<br><span class="acc">excuses.</span></div>
+    <div class="abs" id="rail" style="left:235px;top:820px;width:4px;height:0;background:var(--acc)"></div>
+    <div class="abs" style="left:235px;top:820px;width:4px;height:760px;background:var(--line)"></div>
+    <div class="abs step" id="s0" style="top:784px"><div class="dot" id="d0">01</div><div><div class="st">Inscris-toi</div><div class="sd">sur l'app, en ligne</div></div></div>
+    <div class="abs step" id="s1" style="top:1144px"><div class="dot" id="d1">02</div><div><div class="st">Réserve</div><div class="sd">le cours qui te va</div></div></div>
+    <div class="abs step" id="s2" style="top:1504px"><div class="dot" id="d2">03</div><div><div class="st">Progresse</div><div class="sd">avec ton coach</div></div></div>
+  </section>
+
+  <!-- B6 horaires -->
+  <section id="b6" class="sec">
+    <div class="abs lbl" id="b6l" style="left:0;width:1080px;text-align:center;top:640px;font-size:32px">Ouvert tous les jours</div>
+    <div class="abs h" id="clock" style="left:0;width:1080px;text-align:center;top:760px;font-size:250px;font-family:'JetBrains Mono',monospace;letter-spacing:-.06em">06:00</div>
+    <div class="abs" id="b6track" style="left:140px;top:1110px;width:800px;height:10px;border-radius:5px;background:var(--line)"></div>
+    <div class="abs" id="b6fill" style="left:140px;top:1110px;width:0;height:10px;border-radius:5px;background:var(--acc)"></div>
+    <div class="abs lbl" style="left:140px;top:1150px">06h</div>
+    <div class="abs lbl" style="right:140px;top:1150px">23h</div>
+    <div class="abs h" id="b6s" style="left:0;width:1080px;text-align:center;top:1300px;font-size:110px">7 jours <span class="acc">sur 7.</span></div>
+  </section>
+
+  <!-- B7 fin -->
+  <section id="b7" class="sec">
+    <div class="abs" id="logo" style="left:390px;top:520px;width:300px;height:300px;border-radius:72px;background:var(--acc)">
+      <svg width="300" height="300" viewBox="0 0 300 300"><path d="M95 70 H215 V112 H140 V135 H200 V175 H140 V230 H95 Z" fill="#0B0B0C"/></svg>
+    </div>
+    <div class="abs h" id="name" style="left:0;width:1080px;text-align:center;top:900px;font-size:150px">FORGE CLUB</div>
+    <div class="abs" id="cta" style="left:150px;top:1180px;width:780px;height:150px;border-radius:75px;background:var(--acc);color:#0B0B0C;
+         display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;letter-spacing:-.02em">Première séance offerte</div>
+    <div class="abs lbl" id="req" style="left:0;width:1080px;text-align:center;top:1400px;font-size:30px">Réserve-la dans l'app Forge</div>
+  </section>
+
+  <div id="bar" class="abs"></div>
+</div>
+
+<script>
+const DUR = 36;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const lerp = (a,b,t) => a + (b-a)*t;
+const p = (t,a,b) => clamp((t-a)/(b-a));                 // progression 0..1
+const eo = x => 1 - Math.pow(1-x, 3);                     // ease out cubic
+const eio = x => x<.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2;
+const ei = x => x*x*x;
+// ressort fermé (amorti, sans rebond visible > 4%)
+const spring = x => x<=0 ? 0 : 1 - Math.exp(-7*x) * Math.cos(5*x);
+
+// fenêtre d'une scène : entrée a→a+inD, sortie b-outD→b
+function sceneIO(el, t, a, b, inD=.5, outD=.5) {
+  const i = eo(p(t, a, a+inD)), o = ei(p(t, b-outD, b));
+  const vis = t >= a && t < b;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return 0;
+  const op = i * (1-o);
+  el.style.opacity = op;
+  el.style.filter = `blur(${(1-i)*18 + o*24}px)`;
+  el.style.transform = `scale(${lerp(1.06,1,i) * lerp(1,.94,o)})`;
+  return op;
+}
+// mot qui arrive : monte + net
+function land(el, t, a, d=.6, dy=120) {
+  const k = eo(p(t, a, a+d));
+  el.style.opacity = k;
+  el.style.transform = `translateY(${(1-k)*dy}px)`;
+  el.style.filter = `blur(${(1-k)*14}px)`;
+}
+
+const TYPED = 'HIIT demain 7h';
+
+function render(t) {
+  t = ((t % DUR) + DUR) % DUR;
+
+  // ---- fond continu
+  $('blobA').style.transform = `translate(${lerp(-300,400,(Math.sin(t*.18)+1)/2)}px, ${lerp(-200,1300,t/DUR)}px)`;
+  $('blobB').style.transform = `translate(${lerp(500,-100,(Math.cos(t*.15)+1)/2)}px, ${lerp(1400,200,t/DUR)}px)`;
+  $('timeTop').textContent = String(Math.floor(t)).padStart(2,'0') + ' / ' + DUR;
+
+  // ---- barre accent : une seule forme qui voyage d'une scène à l'autre
+  const bar = $('bar');
+  const keys = [ // t, x, y, w
+    [0, 90, 1180, 0], [1.6, 90, 1180, 420], [3.7, 90, 1180, 900],
+    [4.4, 90, 450, 300], [8.6, 90, 450, 300],
+    [9.2, 90, 340, 120], [15.6, 90, 340, 120],
+    [16.2, 90, 520, 260], [19.6, 90, 520, 260],
+    [20.2, 90, 600, 260], [26.6, 90, 600, 260],
+    [27.2, 140, 1110, 0], [27.21, 140, 1110, 0],
+    [31.0, 340, 1640, 400], [36, 340, 1640, 400]];
+  let k0 = keys[0], k1 = keys[keys.length-1];
+  for (let i=0;i<keys.length-1;i++) if (t>=keys[i][0] && t<keys[i+1][0]) { k0=keys[i]; k1=keys[i+1]; break; }
+  const bk = eio(p(t, k0[0], k1[0]));
+  const bw = lerp(k0[3], k1[3], bk);
+  bar.style.transform = `translate(${lerp(k0[1],k1[1],bk)}px, ${lerp(k0[2],k1[2],bk)}px)`;
+  bar.style.width = bw + 'px';
+  bar.style.opacity = (t>27.15 && t<31) ? 0 : 1;   // la barre devient la jauge des horaires
+
+  // ---- B1  0 → 4.3
+  if (sceneIO($('b1'), t, 0, 4.3, .01, .5)) {
+    land($('b1w1'), t, .25, .7, 160);
+    land($('b1w2'), t, .85, .7, 160);
+    const z = 1 + t*.02;
+    $('b1w1').style.transform += ` scale(${z})`; $('b1w2').style.transform += ` scale(${z})`;
+  }
+
+  // ---- B2  4 → 9.2
+  if (sceneIO($('b2'), t, 4, 9.2)) {
+    land($('b2t'), t, 4.2, .6);
+    $('b2grid').style.transform = `scale(${lerp(1,1.07,p(t,4,9.2))})`;
+    for (let i=0;i<4;i++) {
+      const s = spring(p(t, 4.6+i*.22, 4.6+i*.22+1.4));
+      const c = $('c'+i);
+      c.style.opacity = clamp(s*1.4);
+      c.style.transform = `translateY(${(1-s)*260}px) rotate(${(1-s)*(i%2?4:-4)}deg)`;
+    }
+    // icônes vivantes
+    const ic = [0,1,2,3].map(i=>$('ic'+i));
+    // HIIT : éclair de barres
+    ic[0].innerHTML = [0,1,2,3,4].map(j=>{const h=40+60*Math.abs(Math.sin(t*3+j*.9));
+      return `<div style="position:absolute;left:${j*44}px;bottom:${-150}px;width:28px;height:${h}px;border-radius:14px;background:${j==2?'#C8FF2E':'rgba(244,244,240,.8)'}"></div>`}).join('');
+    // Force : haltère qui monte
+    const fy = 40 - 40*(Math.sin(t*2.2)+1)/2;
+    ic[1].innerHTML = `<div style="position:absolute;left:0;top:${fy+60}px;width:250px;height:14px;border-radius:7px;background:rgba(244,244,240,.8)"></div>
+      <div style="position:absolute;left:10px;top:${fy+25}px;width:36px;height:84px;border-radius:10px;background:#C8FF2E"></div>
+      <div style="position:absolute;left:204px;top:${fy+25}px;width:36px;height:84px;border-radius:10px;background:#C8FF2E"></div>`;
+    // Cardio : ligne de pouls
+    const pts = []; for (let x=0;x<=260;x+=10){ const ph=((x/260)+t*.6)%1; const y = ph>.45&&ph<.5? -50 : ph>.5&&ph<.55? 40 : 0; pts.push(`${x},${75+y}`); }
+    ic[2].innerHTML = `<svg width="270" height="150"><polyline points="${pts.join(' ')}" fill="none" stroke="#C8FF2E" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    // Mobilité : arc qui respire
+    const r = 50 + 12*Math.sin(t*1.6);
+    ic[3].innerHTML = `<svg width="200" height="150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="rgba(244,244,240,.8)" stroke-width="8"/>
+      <circle cx="75" cy="75" r="${r}" fill="none" stroke="#C8FF2E" stroke-width="8" stroke-linecap="round" stroke-dasharray="${2*Math.PI*r}" stroke-dashoffset="${2*Math.PI*r*(1-(Math.sin(t*1.6)+1)/2*.8)}" transform="rotate(-90 75 75)"/></svg>`;
+  }
+
+  // ---- B3  9 → 16.2  (téléphone + saisie + clic)
+  if (sceneIO($('b3'), t, 9, 16.2)) {
+    land($('b3l'), t, 9.2, .5, 40);
+    const ph = spring(p(t, 9.1, 10.6));
+    const push = lerp(1, 1.05, eio(p(t, 10, 16.2)));
+    $('phone').style.transform = `translateY(${(1-ph)*500}px) scale(${push})`;
+    $('phone').style.opacity = clamp(ph*1.5);
+    const n = Math.floor(clamp((t-10.4)/1.5) * TYPED.length);
+    $('typed').textContent = TYPED.slice(0, n);
+    $('caret').style.opacity = (t < 12.2 ? (Math.floor(t*2.5)%2 ? 1 : .15) : 0);
+    for (let i=0;i<3;i++) {
+      const k = eo(p(t, 12.1+i*.18, 12.7+i*.18));
+      const r = $('r'+i); r.style.opacity = k; r.style.transform = `translateY(${(1-k)*50}px)`;
+    }
+    const sel = p(t, 13.55, 13.75);
+    $('r0').style.background = `rgba(200,255,46,${.04 + .14*sel})`;
+    $('r0').style.borderColor = sel>0 ? `rgba(200,255,46,${.25+.6*sel})` : 'rgba(255,255,255,.12)';
+    const bk = eo(p(t, 13.8, 14.3));
+    $('btn').style.opacity = bk; $('btn').style.transform = `translateY(${(1-bk)*40}px) scale(${t>14.95&&t<15.2?0.96:1})`;
+    // curseur : arc doux → ligne 07:00 (clic 13.5) → bouton (clic 15.0)
+    const P = [[900,1900],[700,790],[540,1398]];
+    let cx, cy;
+    if (t < 13.4) { const k=eio(p(t,12.6,13.4)); cx=lerp(P[0][0],P[1][0],k); cy=lerp(P[0][1],P[1][1],k) - Math.sin(k*Math.PI)*80; }
+    else { const k=eio(p(t,14.2,14.9)); cx=lerp(P[1][0],P[2][0],k); cy=lerp(P[1][1],P[2][1],k) - Math.sin(k*Math.PI)*60; }
+    const press = (t>13.45&&t<13.65)||(t>14.95&&t<15.15) ? .8 : 1;
+    $('cursor').style.transform = `translate(${cx-32}px,${cy-32}px) scale(${press})`;
+    $('cursor').style.opacity = eo(p(t,12.6,12.9));
+    const rp = t<14.9 ? p(t,13.5,14.1) : p(t,15.0,15.6);
+    $('ripple').style.transform = `translate(${cx-32}px,${cy-32}px) scale(${1+rp*2.6})`;
+    $('ripple').style.opacity = rp>0 && rp<1 ? 1-rp : 0;
+  }
+
+  // ---- B4  16 → 20.2
+  if (sceneIO($('b4'), t, 16, 20.2)) {
+    land($('b4t'), t, 16.2, .6);
+    const rk = eio(p(t, 16.5, 17.6));
+    $('ring').setAttribute('stroke-dashoffset', 1319.47*(1-rk));
+    $('tick').setAttribute('stroke-dashoffset', 300*(1-eo(p(t,17.4,17.9))));
+    const s = spring(p(t, 17.3, 18.6));
+    $('b4svg').style.transform = `scale(${.85 + .15*s})`;
+    land($('b4c'), t, 17.8, .6, 60);
+  }
+
+  // ---- B5  20 → 27.2
+  if (sceneIO($('b5'), t, 20, 27.2)) {
+    land($('b5t'), t, 20.2, .6);
+    const rail = eio(p(t, 20.9, 25.4));
+    $('rail').style.height = (760*rail) + 'px';
+    for (let i=0;i<3;i++) {
+      const at = 20.9 + (i*360/760)*4.5;
+      const k = eo(p(t, at, at+.6));
+      $('s'+i).style.opacity = .25 + .75*k;
+      $('s'+i).style.transform = `translateX(${(1-k)*60}px)`;
+      const d = $('d'+i);
+      d.style.background = k>.5 ? '#C8FF2E' : '#0B0B0C';
+      d.style.color = k>.5 ? '#0B0B0C' : '#8D8D86';
+      d.style.borderColor = k>.5 ? '#C8FF2E' : 'rgba(255,255,255,.12)';
+    }
+  }
+
+  // ---- B6  27 → 31.2
+  if (sceneIO($('b6'), t, 27, 31.2)) {
+    land($('b6l'), t, 27.2, .5, 40);
+    const hk = eio(p(t, 27.5, 29.6));
+    const mins = Math.round(lerp(6*60, 23*60, hk) / 5) * 5;
+    $('clock').textContent = String(Math.floor(mins/60)).padStart(2,'0') + ':' + String(mins%60).padStart(2,'0');
+    land($('clock'), t, 27.3, .6, 80);
+    $('b6fill').style.width = (800*hk) + 'px';
+    land($('b6s'), t, 29.7, .6, 80);
+  }
+
+  // ---- B7  31 → 36 (tient > 3 s)
+  if (sceneIO($('b7'), t, 31, 36.01, .4, .01)) {
+    const s = spring(p(t, 31.1, 32.6));
+    $('logo').style.transform = `translateY(${(1-s)*-500}px) rotate(${(1-s)*-12}deg) scale(${.7+.3*s})`;
+    $('logo').style.opacity = clamp(s*2);
+    land($('name'), t, 31.8, .6, 90);
+    const c = spring(p(t, 32.3, 33.6));
+    $('cta').style.opacity = clamp(c*2); $('cta').style.transform = `scale(${.85+.15*c})`;
+    land($('req'), t, 32.8, .6, 40);
+  }
+}
+
+window.seek = s => render(s);
+window.DURATION = DUR;
+if (!location.search.includes('render')) {
+  const t0 = performance.now();
+  (function loop(){ render((performance.now()-t0)/1000); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
