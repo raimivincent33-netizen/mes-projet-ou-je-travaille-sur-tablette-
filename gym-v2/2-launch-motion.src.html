@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FORGE CLUB — Product Launch Motion</title>
+<style>
+/*FONTS*/
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { background:#000; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:#F2F1EC; color:#0B0B0C;
+         font-family:"Inter Display","Inter",sans-serif; }
+.a { position:absolute; white-space:nowrap; }
+.mono { font-family:"JetBrains Mono",monospace; }
+#bloom { position:absolute; inset:0; }
+#world { position:absolute; left:0; top:0; width:0; height:0; transform-origin:0 0; }
+#shape { position:absolute; overflow:hidden; }
+.c { position:absolute; left:0; top:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+#hud { position:absolute; inset:0; pointer-events:none; }
+.cur { position:absolute; left:0; top:0; }
+.pill { position:absolute; left:30px; top:52px; padding:8px 18px; border-radius:20px; font:700 24px "Inter Display",sans-serif; }
+.tile { position:absolute; border-radius:22px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bloom" width="1080" height="1920"></canvas>
+  <div id="title" class="a" style="left:0;width:1080px;text-align:center;font-weight:900;letter-spacing:-.05em;font-size:132px;line-height:.92"></div>
+  <div id="world">
+    <div id="tiles" style="position:absolute;left:540px;top:960px"></div>
+    <div id="shape">
+      <!-- contenus du MÊME élément, chacun avec sa fenêtre -->
+      <div class="c" id="k0" style="font-size:58px;font-weight:800;letter-spacing:-.02em">Commencer</div>
+      <div class="c" id="k1"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(11,11,12,.15)" stroke-width="12"/><circle id="spin" cx="60" cy="60" r="44" fill="none" stroke="#0B0B0C" stroke-width="12" stroke-linecap="round" stroke-dasharray="80 400"/></svg></div>
+      <div class="c" id="k2" style="justify-content:flex-start;padding:0 56px;font-size:50px;font-weight:600"><svg width="46" height="46" viewBox="0 0 46 46" style="margin-right:26px;flex:none"><circle cx="19" cy="19" r="14" fill="none" stroke="#8D8D86" stroke-width="5"/><path d="M30 30 L42 42" stroke="#8D8D86" stroke-width="5" stroke-linecap="round"/></svg><span id="typed"></span><span id="caret" style="width:4px;height:56px;background:#0B0B0C;margin-left:4px"></span></div>
+      <div class="c" id="k3" style="flex-direction:column;align-items:stretch;justify-content:flex-start;padding:52px 48px">
+        <div class="mono" style="font-size:24px;letter-spacing:.16em;color:#8D8D86;margin-bottom:26px">DEMAIN · MATIN</div>
+        <div id="slots"></div></div>
+      <div class="c" id="k4" style="flex-direction:column;align-items:stretch;padding:0 64px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:46px;font-weight:800">Intensité</div><div id="intl" class="mono" style="font-size:36px;font-weight:700"></div></div>
+        <div style="position:relative;height:120px;margin-top:20px">
+          <div style="position:absolute;left:0;right:0;top:52px;height:16px;border-radius:8px;background:rgba(11,11,12,.12)"></div>
+          <div id="fill" style="position:absolute;left:0;top:52px;height:16px;border-radius:8px;background:#0B0B0C"></div>
+          <div id="thumb" style="position:absolute;top:24px;height:72px;border-radius:36px;background:#C8FF2E;border:5px solid #0B0B0C"></div>
+        </div></div>
+      <div class="c" id="k5" style="justify-content:space-between;padding:0 56px">
+        <div><div style="font-size:48px;font-weight:800">Rappel</div><div class="mono" style="font-size:28px;color:#8D8D86;margin-top:6px">06:45 · la veille</div></div>
+        <div id="tg" style="position:relative;width:168px;height:96px;border-radius:48px"><div id="kn" style="position:absolute;top:10px;height:76px;border-radius:38px;background:#fff"></div></div></div>
+      <div class="c" id="k6"><svg width="200" height="200" viewBox="0 0 200 200"><path id="chk" d="M50 104 L86 140 L152 66" fill="none" stroke="#0B0B0C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="190"/></svg></div>
+      <div class="c" id="k7" style="justify-content:flex-start;padding:0 30px;gap:24px;color:#F2F1EC">
+        <div style="width:74px;height:74px;border-radius:50%;background:#C8FF2E;flex:none;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M9 21 L17 29 L31 12" fill="none" stroke="#0B0B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><div style="font-size:36px;font-weight:800">HIIT réservé</div><div class="mono" style="font-size:24px;color:#9A9A93;margin-top:4px">Demain 07:00 · Salle A</div></div></div>
+      <div class="c" id="k8" style="flex-direction:column;color:#0B0B0C"><div class="mono" style="font-size:22px;font-weight:700">MER</div><div style="font-size:40px;font-weight:900;letter-spacing:-.03em">07:00</div></div>
+      <div class="c" id="k9" style="flex-direction:column">
+        <svg width="460" height="460" viewBox="0 0 460 460"><circle cx="230" cy="230" r="190" fill="none" stroke="rgba(11,11,12,.12)" stroke-width="34"/><circle id="prog" cx="230" cy="230" r="190" fill="none" stroke="#0B0B0C" stroke-width="34" stroke-linecap="round" transform="rotate(-90 230 230)" stroke-dasharray="1193.8"/></svg>
+        <div class="a" style="left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="odo" style="font-size:140px;font-weight:900;letter-spacing:-.05em;line-height:1"></div><div class="mono" style="font-size:20px;letter-spacing:.08em;margin-top:8px">SÉANCES / SEMAINE</div></div></div>
+      <div class="c" id="k10"><svg width="340" height="340" viewBox="0 0 300 300"><path d="M95 70 H215 V112 H140 V135 H200 V175 H140 V230 H95 Z" fill="#0B0B0C"/></svg></div>
+    </div>
+  </div>
+  <div id="word" class="a" style="left:0;width:1080px;text-align:center;top:1210px;font-weight:900;letter-spacing:-.05em;font-size:150px"></div>
+  <div id="tag" class="a" style="left:0;width:1080px;text-align:center;top:1390px;font-size:44px;font-weight:600;color:#55554F"></div>
+  <div id="hud">
+    <svg id="trail" class="a" width="1080" height="1920" style="left:0;top:0"></svg>
+    <div id="cu" class="cur"><svg width="64" height="74" viewBox="0 0 70 80"><path d="M6 4 L6 62 L22 48 L34 74 L46 68 L34 43 L56 42 Z" fill="#0B0B0C" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><div class="pill" style="background:#0B0B0C;color:#fff">Toi</div></div>
+    <div id="ca" class="cur"><svg width="64" height="74" viewBox="0 0 70 80"><path d="M6 4 L6 62 L22 48 L34 74 L46 68 L34 43 L56 42 Z" fill="#C8FF2E" stroke="#0B0B0C" stroke-width="4" stroke-linejoin="round"/></svg><div class="pill" style="background:#C8FF2E;color:#0B0B0C">Coach</div></div>
+    <div id="rip" class="a" style="border-radius:50%;border:5px solid #0B0B0C"></div>
+  </div>
+</div>
+<!--LIB-->
+<script>
+/* BEAT SHEET — 120 BPM, B = 0.5 s, 15 mesures = 30 s. UNE forme qui ne coupe jamais.
+   b0–4    titre « Ta séance. » + la forme = bouton « Commencer », curseur « Toi » arrive, clic b3.5     | pad d'intro, click
+   b4–8    bouton → anneau de chargement (rond)                                                     | hats, tick
+   b8–14   anneau → barre de recherche, frappe « HIIT demain matin » en 32es sur roulement de caisse    | keys, snare roll, riser
+   b14–20  barre → carte de 3 créneaux (b14), clic 07:00 b17.5                                       | whoosh, click
+   b20–26  carte → curseur d'intensité, glisser au-delà du max (étirement) puis retour sur ressort     | drag tone, thump
+   b26–30  → interrupteur « Rappel », bascule sur le temps b28 (bords sur ressorts différents)        | click, blip
+   b30–32  → cercle check (DROP b32 : le curseur « Coach » prend le relais)                          | DROP : kick + impact + chime
+   b32–38  check → île dynamique « HIIT réservé » en haut, recul caméra                              | groove complet
+   b38–46  l'île devient la tuile MER 07:00 → recul : une semaine de 28 tuiles qui claquent une par une | blip par tuile
+   b46–52  tuiles → anneau de progression, odomètre 0→4 séances / semaine                            | ticks, chime
+   b52–60  anneau → logo carré citron qui claque, « FORGE CLUB », tagline                            | impact, résonance
+*/
+const B = 0.5, DUR = 60 * B;
+window.VIDEO = { w: 1080, h: 1920, duration: DUR };
+const bt = b => b * B;
+const LIME = '#C8FF2E', INK = '#0B0B0C', CANVAS = '#F2F1EC';
+
+// --- fond : halos citron/lilas dessinés une fois
+{ const c = $('bloom').getContext('2d');
+  c.fillStyle = '#F2F1EC'; c.fillRect(0, 0, 1080, 1920);
+  const g1 = c.createRadialGradient(240, 400, 0, 240, 400, 840); g1.addColorStop(0, 'rgba(200,255,46,.32)'); g1.addColorStop(1, 'rgba(200,255,46,0)');
+  c.fillStyle = g1; c.fillRect(0, 0, 1080, 1920);
+  const g2 = c.createRadialGradient(940, 1560, 0, 940, 1560, 840); g2.addColorStop(0, 'rgba(170,160,255,.22)'); g2.addColorStop(1, 'rgba(170,160,255,0)');
+  c.fillStyle = g2; c.fillRect(0, 0, 1080, 1920);
+  { const im = c.getImageData(0, 0, 1080, 1920), d = im.data, R = rng(5); for (let i = 0; i < d.length; i += 4) { const n = (R() - 0.5) * 5; d[i] += n; d[i + 1] += n; d[i + 2] += n; } c.putImageData(im, 0, 0); }
+  $('bloom').style.width = '1080px'; $('bloom').style.height = '1920px'; }
+
+// --- créneaux
+const SLOTS = [['07:00', 'HIIT · Coach Sam', 'Salle A'], ['07:45', 'HIIT express · Coach Léa', 'Salle B'], ['08:30', 'HIIT + core · Coach Sam', 'Salle A']];
+$('slots').innerHTML = SLOTS.map((s, i) => `<div id="sl${i}" style="display:flex;align-items:center;gap:30px;height:150px;border-radius:34px;padding:0 34px;margin-bottom:20px;background:rgba(11,11,12,.05)">
+  <div class="mono" style="font-size:42px;font-weight:700">${s[0]}</div><div><div style="font-size:36px;font-weight:700">${s[1]}</div><div style="font-size:26px;color:#8D8D86;margin-top:4px">${s[2]}</div></div></div>`).join('');
+
+// --- tuiles de la semaine (dans le monde, autour de la forme)
+const DAYS = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
+const TW = 128, TH = 150, GX = 14, GY = 16;
+let th = '';
+for (let d = 0; d < 7; d++) for (let r = 0; r < 4; r++) {
+  if (d === 2 && r === 0) continue;
+  th += `<div class="tile" id="t${d}_${r}" style="width:${TW}px;height:${TH}px;left:${(d - 3) * (TW + GX) - TW / 2}px;top:${(r - 1.5) * (TH + GY) - TH / 2}px"></div>`;
+}
+$('tiles').innerHTML = th;
+const TILEORDER = []; for (let r = 0; r < 4; r++) for (let d = 0; d < 7; d++) if (!(d === 2 && r === 0)) TILEORDER.push([d, r]);
+const BUSY = new Set(['0_1', '1_0', '3_2', '4_0', '5_3', '6_1', '2_2', '4_3']);
+
+// --- géométrie de la forme : [temps(beat), cx, cy, w, h, radius, couleur]
+// (une seule forme ; chaque changement de cible est un ressort)
+const S = [
+  [0, 540, 960, 520, 150, 75, INK],        // bouton
+  [4, 540, 960, 170, 170, 85, '#FFFFFF'],    // loader
+  [8, 540, 960, 900, 150, 75, '#FFFFFF'],    // recherche
+  [14, 540, 980, 900, 620, 56, '#FFFFFF'],   // carte créneaux
+  [20, 540, 980, 900, 300, 56, '#FFFFFF'],   // curseur intensité
+  [26, 540, 980, 760, 210, 105, '#FFFFFF'],  // interrupteur
+  [30, 540, 980, 300, 300, 150, LIME],       // check
+  [32.5, 540, 360, 640, 134, 67, INK],       // île dynamique
+  [38, 540, 960 - 0.5 * (TH + GY) + (TH / 2 - TH / 2), TW, TH, 22, LIME], // tuile MER 07:00 (placée dans la grille)
+  [46, 540, 960, 560, 560, 280, '#FFFFFF'],  // anneau
+  [52, 540, 860, 300, 300, 72, LIME],        // logo
+];
+// la tuile MER r0 : colonne d=2 → x = (2-3)*(TW+GX), rangée r=0 → y = -1.5*(TH+GY)
+S[8][1] = 540 + (2 - 3) * (TW + GX); S[8][2] = 960 + (0 - 1.5) * (TH + GY);
+const SP = { w: 13, z: 0.86 };
+const shapeT = idx => track(S[0][idx], S.slice(1).map(s => [bt(s[0]) - 0.12, s[idx], SP.w, SP.z]));
+const SX = shapeT(1), SY = shapeT(2), SW = shapeT(3), SH = shapeT(4), SR = shapeT(5);
+function colAt(t) { // fondu rapide entre couleurs
+  let c = S[0][6]; let prev = c, k = 1;
+  for (const s of S) { const tt = bt(s[0]) - 0.12; if (t >= tt) { prev = c; c = s[6]; k = clamp((t - tt) / 0.25); } }
+  const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const a = h(prev), b = h(c);
+  return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`;
+}
+// caméra (log-zoom) : [beat, cx, cy, zoom]
+const CAM = [[0, 540, 960, 1], [8, 540, 960, 1.05], [14, 540, 980, 1.08], [20, 540, 980, 1.0], [26, 540, 980, 1.12], [30, 540, 980, 1.25],
+             [32.5, 540, 700, 1.0], [38, 398, 711, 2.4], [40, 540, 960, 1.0], [46, 540, 960, 1.15], [52, 540, 960, 1.0]];
+const CX = track(CAM[0][1], CAM.slice(1).map(c => [bt(c[0]) - 0.1, c[1], 7, 1]));
+const CY = track(CAM[0][2], CAM.slice(1).map(c => [bt(c[0]) - 0.1, c[2], 7, 1]));
+const CZ = track(Math.log(CAM[0][3]), CAM.slice(1).map(c => [bt(c[0]) - 0.1, Math.log(c[3]), 6, 1]));
+// fenêtres de contenu [id, entrée(beat), sortie(beat)]
+const WIN = [['k0', 0.6, 3.9], ['k1', 4.15, 7.9], ['k2', 8.2, 13.9], ['k3', 14.25, 19.9], ['k4', 20.25, 25.9], ['k5', 26.2, 29.9], ['k6', 30.1, 32.3],
+             ['k7', 32.9, 37.9], ['k8', 38.2, 45.9], ['k9', 46.2, 51.9], ['k10', 52.1, null]];
+const TYPED = 'HIIT demain matin';
+
+// curseurs : clés en coordonnées monde [beat, x, y]
+const YOU = [[0, 980, 1700], [2.4, 640, 990], [3.6, 640, 990], [4.4, 820, 1150], [12, 820, 1150], [16.2, 700, 806], [17.8, 700, 806], [19.5, 470, 980], [21.2, 470, 980],
+             [22.3, 1010, 980], [23.4, 1060, 980], [24.6, 1060, 980], [26.6, 760, 1040], [27.5, 770, 990], [28.4, 770, 990], [30, 900, 1300], [32, 1150, 1900]];
+const COACH = [[30, -120, 700], [32, 380, 980], [33, 330, 400], [37.5, 330, 400], [39, 640, 960], [46, 640, 960], [48, 760, 1180], [52, 760, 1180], [54, 1200, 1600]];
+const mkCur = keys => { const kx = keys.map(k => [bt(k[0]), k[1]]), ky = keys.map(k => [bt(k[0]), k[2]]); return [kf(kx), kf(ky)]; };
+const [YX, YY] = mkCur(YOU), [AX, AY] = mkCur(COACH);
+const CLICKS_Y = [3.5, 17.5, 21.2, 28], CLICKS_A = [32, 37.8];
+
+// curseur d'intensité : drag direct entre b21.2 et b24.6, puis retour sur ressort
+const T0 = 220, T1 = 620; // x du rail (dans la forme)
+function sliderVal(t) {
+  const b = t / B;
+  if (b < 21.2) return 0.35;
+  if (b < 24.6) { const x = YX(t); return clamp((x - 50 - 64) / (900 - 128), 0, 1.25); } // suit le curseur (déborde au-delà du max)
+  const v0 = clamp((YX(bt(24.6)) - 50 - 64) / (900 - 128), 0, 1.25);
+  return lerp(v0, 1, spring(t - bt(24.6), 16, 0.75));
+}
+
+function screenOf(wx, wy, t) { const z = Math.exp(CZ(t)); return [540 + (wx - CX(t)) * z, 960 + (wy - CY(t)) * z]; }
+
+function seek(t) {
+  t = clamp(t, 0, DUR - 1e-4); const b = t / B;
+  // caméra
+  const z = Math.exp(CZ(t));
+  $('world').style.transform = `translate(540px,960px) scale(${z}) translate(${-CX(t)}px,${-CY(t)}px)`;
+  // forme
+  const w = SW(t), h = SH(t), r = Math.min(SR(t), Math.min(w, h) / 2);
+  const sh = $('shape'); sh.style.left = (SX(t) - w / 2) + 'px'; sh.style.top = (SY(t) - h / 2) + 'px';
+  sh.style.width = w + 'px'; sh.style.height = h + 'px'; sh.style.borderRadius = r + 'px'; sh.style.background = colAt(t);
+  sh.style.boxShadow = '0 30px 60px rgba(11,11,12,.12), 0 2px 0 rgba(11,11,12,.04)';
+  sh.style.color = b < 4 ? '#fff' : INK;
+  // contenus (entrée sur ressort, sortie courte et tôt, flou)
+  for (const [id, a, e] of WIN) { const el = $(id), v = vis(t, bt(a), e == null ? null : bt(e) - 0.1, 0.12);
+    if (!show(el, v.o > 0.005)) continue; el.style.opacity = v.o; el.style.filter = v.b > .3 ? `blur(${v.b}px)` : 'none'; el.style.transform = `translateY(${v.dy * .6}px)`; }
+  // appui sur le bouton
+  const press = 1 - 0.07 * Math.exp(-(((t - bt(3.5)) / 0.07) ** 2)) - 0.06 * Math.exp(-(((t - bt(28)) / 0.07) ** 2));
+  sh.style.transform = `scale(${press})`;
+  // loader
+  $('spin').setAttribute('transform', `rotate(${t * 520} 60 60)`); $('spin').setAttribute('stroke-dasharray', `${80 + 60 * Math.sin(t * 6)} 400`);
+  // frappe en 32es
+  const n = Math.floor(clamp((b - 9) / 4) * TYPED.length); $('typed').textContent = TYPED.slice(0, n);
+  $('caret').style.opacity = Math.floor(b * 2) % 2 || (b > 9 && b < 13) ? 1 : 0;
+  // créneaux
+  SLOTS.forEach((_, i) => { const el = $('sl' + i), v = vis(t, bt(14.6 + i * 0.5), null);
+    el.style.opacity = v.o; el.style.transform = `translateY(${v.dy * 2}px)`;
+    const sel = i === 0 ? clamp((b - 17.5) * 4) : 0;
+    el.style.background = sel ? `rgba(200,255,46,${0.25 + 0.75 * sel})` : 'rgba(11,11,12,.05)'; });
+  // intensité
+  const sv = sliderVal(t), railW = 900 - 128;
+  const over = Math.max(0, sv - 1), vClamp = Math.min(sv, 1);
+  const thumbW = 72 + over * 300;           // s'étire quand on tire au-delà du max
+  const tx = vClamp * (railW - 72);
+  $('thumb').style.left = tx + 'px'; $('thumb').style.width = thumbW + 'px';
+  $('fill').style.width = (tx + 36) + 'px';
+  $('intl').textContent = ['Douce', 'Modérée', 'Soutenue', 'Intense'][Math.min(3, Math.floor(vClamp * 3.999))];
+  // interrupteur (bord avant raide, bord arrière souple)
+  const tg = bt(28);
+  const L = lerp(10, 82, spring(t - tg, 15, 0.9)), Rr = lerp(86, 158, spring(t - tg, 34, 0.9));
+  $('kn').style.left = L + 'px'; $('kn').style.width = (Rr - L) + 'px';
+  $('tg').style.background = t > tg + 0.04 ? LIME : 'rgba(11,11,12,.16)';
+  // check
+  $('chk').setAttribute('stroke-dashoffset', 190 * (1 - ease(seg(b, 30.3, 31.2))));
+  // tuiles de la semaine
+  TILEORDER.forEach(([d, rr], i) => { const el = $(`t${d}_${rr}`); const tin = bt(40 + i * 0.2);
+    const k = spring(t - tin, 20, 0.7), out = ease(seg(b, 45.6, 46.6));
+    el.style.opacity = clamp(k * 2) * (1 - out); el.style.transform = `scale(${(0.4 + 0.6 * k) * (1 - 0.5 * out)})`;
+    el.style.background = BUSY.has(`${d}_${rr}`) ? LIME : '#FFFFFF'; el.style.boxShadow = '0 10px 24px rgba(11,11,12,.08)';
+    el.innerHTML = `<div class="mono" style="position:absolute;left:16px;top:14px;font-size:20px;font-weight:700;color:${BUSY.has(`${d}_${rr}`) ? INK : '#8D8D86'}">${DAYS[d]}</div>`; });
+  // anneau + odomètre (contenu d'exemple dans l'UI)
+  const pk = ease(seg(b, 46.6, 50));
+  $('prog').setAttribute('stroke-dashoffset', 1193.8 * (1 - pk));
+  $('odo').textContent = Math.round(pk * 4);
+  // titres hors-monde
+  const tl = b < 4 ? 'Ta séance.' : b < 14 ? 'Ta séance.' : '';
+  $('title').textContent = 'Ta séance.'; $('title').style.top = '380px';
+  applyVis($('title'), vis(t, bt(0.2), bt(7.6), .25));
+  show($('title'), b < 8);
+  const wv = vis(t, bt(53), null); show($('word'), b >= 52.5); $('word').textContent = 'FORGE CLUB'; applyVis($('word'), wv);
+  const tv = vis(t, bt(54.5), null); show($('tag'), b >= 54); $('tag').textContent = 'Réserve. Viens. Progresse.'; applyVis($('tag'), tv);
+  // slam du logo
+  if (b >= 52) { const k = spring(t - bt(52), 18, 0.62); sh.style.transform = `scale(${1.25 - 0.25 * k}) rotate(${(1 - k) * -8}deg)`; }
+
+  // ---- curseurs (écran)
+  const curDraw = (el, X, Y, clicks, tStart, tEnd) => {
+    if (!show(el, t >= tStart && t <= tEnd)) return null;
+    const [sx, sy] = screenOf(X(t), Y(t), t);
+    const [px] = screenOf(X(t - 0.02), Y(t - 0.02), t - 0.02); const vx = (sx - px) / 0.02;
+    const lean = clamp(-vx * 0.0045, -14, 14);
+    let pr = 1; for (const c of clicks) pr -= 0.16 * Math.exp(-(((t - bt(c)) / 0.045) ** 2));
+    const born = spring(t - tStart, 14, 0.8);
+    el.style.transform = `translate(${sx}px,${sy}px) rotate(${lean}deg) scale(${pr * born})`;
+    el.querySelector('.pill').style.transform = `translateX(${clamp(-vx * 0.012, -40, 40)}px)`;
+    return [sx, sy, vx];
+  };
+  curDraw($('cu'), YX, YY, CLICKS_Y, bt(0.4), bt(31.8));
+  curDraw($('ca'), AX, AY, CLICKS_A, bt(30.6), bt(53.5));
+  // ondulation du dernier clic
+  const allClicks = [...CLICKS_Y.map(c => [c, YX, YY]), ...CLICKS_A.map(c => [c, AX, AY])];
+  let rip = null; for (const [c, X, Y] of allClicks) { const dt = t - bt(c); if (dt >= 0 && dt < 0.4) rip = [dt, ...screenOf(X(bt(c)), Y(bt(c)), t)]; }
+  if (show($('rip'), !!rip)) { const [dt, x, y] = rip, rr = 10 + dt * 160; const e = $('rip'); e.style.left = (x - rr) + 'px'; e.style.top = (y - rr) + 'px'; e.style.width = e.style.height = 2 * rr + 'px'; e.style.opacity = 1 - dt / 0.4; }
+  // traînée du curseur coach (pure : échantillons à t - k·9 ms)
+  let path = '';
+  if (t > bt(30.6) && t < bt(53.5)) { const pts = []; for (let k = 0; k <= 20; k++) { const tt = t - k * 0.009; pts.push(screenOf(AX(tt), AY(tt), tt)); }
+    const sp = Math.hypot(pts[0][0] - pts[20][0], pts[0][1] - pts[20][1]) / 0.18, al = clamp((sp - 500) / 2500);
+    if (al > 0) for (let k = 0; k < 20; k++) path += `<line x1="${pts[k][0] + 8}" y1="${pts[k][1] + 8}" x2="${pts[k + 1][0] + 8}" y2="${pts[k + 1][1] + 8}" stroke="rgba(160,210,20,${al * (1 - k / 20)})" stroke-width="${14 * (1 - k / 20)}" stroke-linecap="round"/>`; }
+  $('trail').innerHTML = path;
+}
+window.seek = seek;
+
+window.buildAudio = async ctx => {
+  const S_ = Synth(ctx), M = S_.music, at = b => b * B;
+  // 120 BPM, Ré mineur : Dm Bb F C — intro → montée → DROP b32 → fin
+  const roots = [38, 46, 41, 36], ch = [[62, 65, 69], [58, 62, 65], [60, 65, 69], [60, 64, 67]];
+  for (let bar = 0; bar < 15; bar++) {
+    const b0 = bar * 4, ci = bar % 4;
+    if (bar < 8) S_.pad(at(b0), ch[ci].map(NOTE), at(4), bar < 2 ? 0.045 : 0.035, M, 700 + bar * 220);
+    for (let k = 0; k < 4; k++) {
+      const bb = b0 + k;
+      if (bb < 8) { if (k === 2) S_.hat(at(bb + 0.5), 0.04); continue; }
+      if (bb < 32) {   // couplet + montée
+        if (k === 0 || (bb >= 16 && k === 2)) S_.kick(at(bb), 0.6);
+        S_.hat(at(bb + 0.5), 0.06);
+        if (bb >= 16) S_.pluck(at(bb + 0.5), NOTE(ch[ci][k % 3] + 12), 0.05, M, k % 2 ? .3 : -.3);
+        if (bb >= 24 && k % 2 === 1) S_.bass(at(bb), NOTE(roots[ci]), B * 0.9, 0.22);
+        continue;
+      }
+      if (bb >= 56) continue;
+      // DROP
+      S_.kick(at(bb), 1); if (k === 1 || k === 3) S_.clap(at(bb), 0.45);
+      S_.hat(at(bb + 0.5), 0.1); S_.hat(at(bb + 0.25), 0.04); S_.hat(at(bb + 0.75), 0.04);
+      S_.bass(at(bb + 0.5), NOTE(roots[ci]), B * 0.45, 0.34); S_.bass(at(bb), NOTE(roots[ci]), B * 0.3, 0.2);
+      S_.pluck(at(bb + 0.25), NOTE(ch[ci][(k + 1) % 3] + 12), 0.06, M, .35); S_.pluck(at(bb + 0.75), NOTE(ch[ci][k % 3] + 24), 0.04, M, -.35);
+    }
+    if (bar >= 8 && bar < 14) S_.pad(at(b0), ch[ci].map(NOTE), at(4), 0.03, M, 2200);
+  }
+  // roulement de caisse en accélération b24 → b32
+  for (let x = 24; x < 32; x += (x < 28 ? 0.5 : x < 30 ? 0.25 : 0.125)) S_.snare(at(x), 0.1 + 0.2 * (x - 24) / 8);
+  S_.riser(at(24), at(32), 0.3);
+  S_.pad(at(56), ch[0].map(NOTE), at(4), 0.06, M, 1600);
+  // effets placés sur l'image
+  [3.5, 17.5, 21.2, 28].forEach(c => S_.click(at(c), 0.26)); [32, 37.8].forEach(c => S_.click(at(c), 0.26));
+  S_.whoosh(at(4) - 0.15, 0.3, 0.15); S_.whoosh(at(8) - 0.15, 0.3, 0.15); S_.whoosh(at(14) - 0.15, 0.35, 0.2);
+  for (let i = 0; i < TYPED.length; i++) S_.key(at(9) + i * (at(4) / TYPED.length), 0.09);
+  for (let x = 21.4; x < 24.6; x += 0.25) S_.blip(at(x), 400 + (x - 21.4) * 260, 0.035);   // ton qui suit le glisser
+  S_.thump(at(24.6), 0.3); S_.blip(at(28.05), 1600, 0.06);
+  S_.chime(at(31), NOTE(74), 0.1); S_.impact(at(32), 0.85); S_.chime(at(32), NOTE(81), 0.08, S_.sfx, 1.6);
+  S_.whoosh(at(38) - 0.2, 0.4, 0.22);
+  for (let i = 0; i < 27; i++) S_.blip(at(40 + i * 0.2), NOTE([74, 77, 81, 84, 86][i % 5]), 0.035);
+  for (let i = 0; i < 4; i++) S_.blip(at(46.6 + i * 0.85), 1200, 0.05);
+  S_.chime(at(50), NOTE(86), 0.09);
+  S_.impact(at(52), 0.9); S_.chime(at(52), NOTE(62), 0.12, S_.sfx, 3.5); S_.whoosh(at(53) - 0.1, 0.3, 0.14);
+};
+startPreview();
+</script>
+</body>
+</html>

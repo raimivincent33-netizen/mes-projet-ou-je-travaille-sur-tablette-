@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FORGE CLUB — High Energy</title>
+<style>
+/*FONTS*/
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { background:#000; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:#0B0B10; color:#F4F4F0;
+         font-family:"Inter Display","Inter",sans-serif; }
+.L { position:absolute; inset:0; }
+.a { position:absolute; white-space:nowrap; }
+.mono { font-family:"JetBrains Mono",monospace; }
+.serif { font-family:"Instrument Serif",serif; font-style:italic; font-weight:400; }
+.black { font-weight:900; letter-spacing:-0.05em; line-height:.86; }
+#grid { background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:90px 90px; }
+#vig { background:radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.45) 100%); pointer-events:none; }
+#grain { opacity:.07; mix-blend-mode:overlay; background-size:256px 256px; pointer-events:none; }
+/* HUD */
+#hud { pointer-events:none; font-family:"JetBrains Mono",monospace; font-size:22px; letter-spacing:.12em; opacity:.6; }
+.br { position:absolute; width:56px; height:56px; border-color:currentColor; border-style:solid; }
+#rec { display:inline-block; width:14px; height:14px; border-radius:50%; background:#FF3B30; margin-right:12px; vertical-align:1px; }
+.mask { display:inline-block; overflow:hidden; vertical-align:top; padding:0 .02em; }
+.mask > span { display:inline-block; }
+/* carte produit */
+.card { position:absolute; width:820px; height:820px; border-radius:56px; background:#16161C; border:2px solid rgba(255,255,255,.10); }
+.ghost { background:#121217; }
+.tog { position:absolute; width:132px; height:76px; border-radius:38px; }
+.knob { position:absolute; top:8px; height:60px; border-radius:30px; background:#fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgc" class="L"></div>
+  <div id="grid" class="L"></div>
+
+  <!-- S1 étincelle -->
+  <div id="s1" class="L">
+    <div id="spark" class="a" style="background:#C8FF2E"></div>
+    <div id="s1lab" class="a mono" style="font-size:26px;letter-spacing:.16em;color:#C8FF2E;left:90px;top:1010px"></div>
+  </div>
+  <div id="flood" class="a" style="left:0;width:1080px;background:#C8FF2E"></div>
+
+  <!-- S2 slam -->
+  <div id="s2" class="L" style="color:#0B0B10">
+    <div id="kick" class="a mono" style="left:110px;top:600px;font-size:28px;letter-spacing:.2em">BIENVENUE — 2026</div>
+    <div id="forge" class="a black" style="left:96px;top:680px;font-size:250px"></div>
+    <div id="club" class="a" style="left:104px;top:910px;font-size:250px;letter-spacing:-0.05em;line-height:.86">CLUB<span id="dot" style="display:inline-block;width:56px;height:56px;border-radius:50%;background:#0B0B10;margin-left:14px"></span></div>
+    <div id="s2sub" class="a serif" style="left:110px;top:1240px;font-size:96px">le club qui te pousse</div>
+  </div>
+  <div id="blob" class="a" style="border-radius:50%;background:#0B0B10"></div>
+
+  <!-- S3 triplet -->
+  <div id="s3" class="L">
+    <div id="w1bg" class="L" style="background:#0B0B10"><div id="pat" class="L"></div>
+      <div id="w1" class="a black" style="left:0;width:1080px;text-align:center;top:780px;font-size:300px;color:#C8FF2E">LÈVE.</div></div>
+    <div id="w2bg" class="L" style="background:#EDEBE4">
+      <div id="w2" class="a black" style="left:0;width:1080px;text-align:center;top:780px;font-size:330px;color:#0B0B10">SUE.</div></div>
+    <div id="w3bg" class="L" style="background:#1F3D0C">
+      <div class="br" style="left:120px;top:640px;border-width:6px 0 0 6px;color:#fff"></div><div class="br" style="right:120px;top:640px;border-width:6px 6px 0 0;color:#fff"></div>
+      <div class="br" style="left:120px;bottom:640px;border-width:0 0 6px 6px;color:#fff"></div><div class="br" style="right:120px;bottom:640px;border-width:0 6px 6px 0;color:#fff"></div>
+      <div class="a mono" style="left:150px;top:690px;font-size:22px;letter-spacing:.14em;color:#fff;opacity:.7">1080 × 1920</div>
+      <div id="w3" class="a black" style="left:0;width:1080px;text-align:center;top:890px;font-size:128px;color:#fff">RECOMMENCE.</div></div>
+    <div id="w4bg" class="L" style="background:#0B0B10">
+      <svg class="a" style="left:0;top:700px" width="1080" height="420"><text id="w4" x="540" y="270" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="230" fill="none" stroke="#C8FF2E" stroke-width="4">sans excuses</text></svg>
+    </div>
+  </div>
+  <div id="wipe" class="a" style="left:0;background:#C8FF2E"></div>
+
+  <!-- S4 cubes -->
+  <canvas id="cubes" class="L" width="1080" height="1920"></canvas>
+  <div id="s4t" class="a serif" style="left:0;width:1080px;text-align:center;top:300px;font-size:110px;color:#EDEBE4">chaque séance <span style="color:#C8FF2E">construit.</span></div>
+
+  <!-- S5 produit -->
+  <div id="s5" class="L" style="perspective:1800px">
+    <div id="cardwrap" class="a" style="left:130px;top:520px;width:820px;height:820px;transform-style:preserve-3d">
+      <div class="card ghost" id="g2" style="left:0;top:0"></div>
+      <div class="card ghost" id="g1" style="left:0;top:0"></div>
+      <div class="card" id="card" style="left:0;top:0;padding:64px">
+        <div class="mono" style="font-size:24px;letter-spacing:.16em;color:#8D8D86">FORGE · SÉANCE</div>
+        <div style="font-size:96px;font-weight:900;letter-spacing:-.04em;margin-top:26px">HIIT 45</div>
+        <div style="font-size:38px;color:#B9B9B2;margin-top:10px">Demain 07:00 · Coach Sam · Salle A</div>
+        <div style="position:absolute;left:64px;right:64px;top:400px;display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:40px;font-weight:700">Rappel 06:45</div>
+          <div class="tog" id="tog" style="position:relative"><div class="knob" id="knob"></div></div>
+        </div>
+        <div id="bar0" style="position:absolute;left:64px;right:64px;top:540px;height:18px;border-radius:9px;background:rgba(255,255,255,.08)">
+          <div id="bar1" style="height:100%;border-radius:9px;background:#C8FF2E;width:0"></div></div>
+        <div id="pct" class="mono" style="position:absolute;right:64px;top:574px;font-size:26px;color:#8D8D86">0%</div>
+        <div id="btn" style="position:absolute;left:64px;right:64px;bottom:64px;height:128px;border-radius:64px;background:#C8FF2E;color:#0B0B10;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;letter-spacing:-.02em"><span id="btnt">Réserver</span></div>
+      </div>
+    </div>
+    <div id="toast" class="a" style="right:70px;top:240px;padding:30px 40px;border-radius:32px;background:#EDEBE4;color:#0B0B10;font-size:34px;font-weight:700">À demain, 07:00 <span style="color:#3D7A10">✓</span></div>
+    <svg id="cur" class="a" width="70" height="80" viewBox="0 0 70 80" style="left:0;top:0"><path d="M6 4 L6 62 L22 48 L34 74 L46 68 L34 43 L56 42 Z" fill="#fff" stroke="#0B0B10" stroke-width="4" stroke-linejoin="round"/></svg>
+  </div>
+  <div id="flood2" class="a" style="border-radius:50%;background:#C8FF2E"></div>
+
+  <!-- S6 liste -->
+  <div id="s6" class="L" style="color:#0B0B10">
+    <div class="a mono" id="s6k" style="left:96px;top:420px;font-size:28px;letter-spacing:.2em">AU PROGRAMME</div>
+    <div id="list"></div>
+  </div>
+  <div id="ring" class="a" style="border-radius:50%;border:6px solid #C8FF2E"></div>
+
+  <!-- S8 fin -->
+  <div id="s8" class="L">
+    <div id="endname" class="a black" style="left:0;width:1080px;text-align:center;top:790px;font-size:158px">FORGE CLUB<span id="enddot" style="display:inline-block;width:40px;height:40px;border-radius:50%;background:#C8FF2E;margin-left:10px"></span></div>
+    <div id="endtag" class="a serif" style="left:0;width:1080px;text-align:center;top:960px;font-size:84px;color:#EDEBE4">le club qui te pousse</div>
+    <div id="rule" class="a" style="left:240px;top:1110px;height:2px;background:rgba(255,255,255,.4)"></div>
+    <div id="endtype" class="a mono" style="left:0;width:1080px;text-align:center;top:1150px;font-size:30px;letter-spacing:.24em;color:#C8FF2E"></div>
+  </div>
+
+  <div id="vig" class="L"></div>
+  <div id="grain" class="L"></div>
+  <div id="hud" class="L">
+    <div class="br" style="left:48px;top:48px;border-width:3px 0 0 3px"></div><div class="br" style="right:48px;top:48px;border-width:3px 3px 0 0"></div>
+    <div class="br" style="left:48px;bottom:48px;border-width:0 0 3px 3px"></div><div class="br" style="right:48px;bottom:48px;border-width:0 3px 3px 0"></div>
+    <div class="a" style="left:120px;top:66px">FORGE CLUB</div>
+    <div id="hsc" class="a" style="right:120px;top:66px"></div>
+    <div id="hlab" class="a" style="left:120px;bottom:66px"></div>
+    <div class="a" style="right:120px;bottom:66px"><span id="rec"></span><span id="htc"></span></div>
+  </div>
+</div>
+<!--LIB-->
+<script>
+/* BEAT SHEET — 128 BPM, B = 0.46875 s, 16 mesures = 30 s
+   b0–8    S1 étincelle : point (b0.5), pulse, ligne + label (b3–4), wobble b6, flood vertical b7→b8   | riser b4→b8, impact b8
+   b8–16   S2 slam : kicker b8.5, F-O-R-G-E en 16es dès b9, CLUB fin→black b11, sous-titre b12,
+           le point se détache b14 et grossit en noir jusqu'à b16                                     | blips lettres, whoosh b14, impact b16
+   b16–25  S3 triplet : LÈVE. b16 / SUE. b18 / RECOMMENCE. b20 / « sans excuses » écrit b22–25     | blip par mot, whoosh b25
+   b25–26  barre citron qui balaie → S4
+   b26–38  S4 champ de cubes en vague, caméra en orbite, phrase serif b28, effondrement b36–38       | sub, whoosh b36
+   b38–50  S5 carte produit : interrupteur b41, appui Réserver b43, barre 0→100 % b43–46, Réservé ✓ b46, toast b47 | clicks, blips, chime b46
+   b50–56  S6 le bouton inonde l'écran b50, 5 mots claqués b51…b55                                  | impact b50, thump par mot
+   b56–58  S7 l'inondation se resserre en point, anneau qui pulse                                    | coupure musique, riser b56→b58
+   b58–64  S8 carte de fin : nom + point, serif, ligne mono tapée, filet                              | impact + résonance b58
+*/
+const BPM = 128, B = 60 / BPM, DUR = 64 * B;
+window.VIDEO = { w: 1080, h: 1920, duration: DUR };
+const bt = b => b * B;
+const LIME = '#C8FF2E';
+
+// préparation DOM
+$('forge').innerHTML = 'FORGE'.split('').map(c => `<span class="mask"><span>${c}</span></span>`).join('');
+const WORDS = ['HIIT', 'FORCE', 'CARDIO', 'MOBILITÉ', 'COACHING'];
+$('list').innerHTML = WORDS.map((w, i) => `<div class="a black" id="lw${i}" style="left:90px;top:${500 + i * 215}px;font-size:200px">${w}</div>`).join('');
+let PAT = ''; for (let r = 0; r < 14; r++) PAT += `<div class="a black" style="left:${(r % 2) * -260 - 60}px;top:${r * 150 - 40}px;font-size:150px;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.22)">LÈVE. LÈVE. LÈVE. LÈVE.</div>`;
+$('pat').innerHTML = PAT;
+const GRAIN = makeGrain(11, 6);
+const w4len = 2600; $('w4').setAttribute('stroke-dasharray', w4len);
+const ENDTXT = '@FORGECLUB · OUVERTURE 2026';
+const cx = $('cubes').getContext('2d');
+
+const SCENES = [[0, 8, 'OUVERTURE'], [8, 16, 'MARQUE'], [16, 26, 'TYPO CINÉTIQUE'], [26, 38, 'SIGNATURE'], [38, 50, 'PRODUIT'], [50, 56, 'PROGRAMME'], [56, 58, 'PONT'], [58, 64, 'FIN']];
+
+function hexMix(a, b, k) { const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(lerp(v, pb[i], k))).join(',')})`; }
+
+function drawCubes(t) {
+  const c = cx; c.clearRect(0, 0, 1080, 1920);
+  if (t < bt(25.5) || t > bt(38.2)) return;
+  const local = t - bt(26);
+  const collapse = ease(seg(t, bt(36), bt(37.6)));
+  const appear = eo(seg(t, bt(25.6), bt(27)));
+  const N = 13, sp = 92 * (1 - collapse * 0.95), size = 70 * (1 - collapse * 0.9);
+  const yaw = 0.6 + local * 0.22, pitch = 0.95 - 0.12 * Math.sin(local * 0.6);
+  const F = 1500, D = 2100, ox = 540, oy = 1060;
+  const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), cp = Math.cos(pitch), spn = Math.sin(pitch);
+  const P = (x, y, z) => { // y vers le haut
+    const x1 = x * cy_ - z * sy_, z1 = x * sy_ + z * cy_;
+    const y2 = y * cp - z1 * spn, z2 = y * spn + z1 * cp + D;
+    return [ox + x1 * F / z2, oy - y2 * F / z2, z2];
+  };
+  const cubes = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = (i - (N - 1) / 2) * sp, z = (j - (N - 1) / 2) * sp, d = Math.hypot(i - (N - 1) / 2, j - (N - 1) / 2);
+    const wave = Math.max(0, Math.sin(d * 0.85 - local * 5.2)) ** 2;
+    const env = clamp(local * 1.6 - d * 0.12);
+    const h = (20 + 260 * wave * env) * appear * (1 - collapse) + 4;
+    cubes.push({ x, z, h, k: clamp(h / 280), depth: P(x, 0, z)[2] });
+  }
+  cubes.sort((a, b) => b.depth - a.depth);
+  const s = size / 2;
+  for (const q of cubes) {
+    const col = q.k < .5 ? hexMix('#1F3D0C', LIME, q.k * 2) : hexMix(LIME, '#EDEBE4', (q.k - .5) * 2);
+    const v = [[-s, 0, -s], [s, 0, -s], [s, 0, s], [-s, 0, s], [-s, q.h, -s], [s, q.h, -s], [s, q.h, s], [-s, q.h, s]].map(([a, b, cc]) => P(q.x + a, b, q.z + cc));
+    const faces = [[[4, 5, 6, 7], 1], [[0, 1, 5, 4], .55], [[1, 2, 6, 5], .75], [[2, 3, 7, 6], .55], [[3, 0, 4, 7], .75]];
+    faces.sort((A, Bf) => (A[0].reduce((m, i) => m + v[i][2], 0)) < (Bf[0].reduce((m, i) => m + v[i][2], 0)) ? 1 : -1);
+    for (const [f, sh] of faces) {
+      c.beginPath(); f.forEach((i, n) => n ? c.lineTo(v[i][0], v[i][1]) : c.moveTo(v[i][0], v[i][1])); c.closePath();
+      c.fillStyle = col; c.globalAlpha = 1; c.fill();
+      if (sh < 1) { c.fillStyle = `rgba(0,0,0,${1 - sh})`; c.fill(); }
+      c.strokeStyle = 'rgba(11,11,16,.35)'; c.lineWidth = 1; c.stroke();
+    }
+  }
+}
+
+function seek(t) {
+  t = clamp(t, 0, DUR - 1e-4);
+  const b = t / B;
+  // ---------- fond de scène
+  let bg = '#0B0B10';
+  if (b >= 8 && b < 16) bg = LIME;
+  if (b >= 50 && b < 56) bg = LIME;
+  $('stage').style.background = bg;
+  $('grid').style.opacity = (b < 8 || (b >= 26 && b < 38) || b >= 56) ? 1 : 0;
+  $('grid').style.transform = `translateY(${(t * 30) % 90}px)`;
+
+  // ---------- S1
+  if (show($('s1'), b < 8.05)) {
+    const sp = $('spark');
+    const born = spring(t - bt(0.5), 18, 0.6);
+    const pulse = 1 + 0.35 * Math.exp(-(((b - 1) * 4) ** 2)) + 0.35 * Math.exp(-(((b - 2) * 4) ** 2));
+    const stretch = ease(seg(b, 3, 4));
+    const wob = Math.sin((b - 6) * Math.PI * 4) * Math.exp(-Math.max(0, b - 6) * 3) * (b > 6 ? 22 : 0);
+    const W = lerp(22 * born * pulse, 900, stretch), H = lerp(22 * born * pulse, 6, stretch);
+    sp.style.width = W + 'px'; sp.style.height = H + 'px'; sp.style.borderRadius = H / 2 + 'px';
+    sp.style.left = (540 - W / 2) + 'px'; sp.style.top = (960 - H / 2 + wob) + 'px';
+    const lab = 'forge club / ouverture — 2026', n = Math.floor(clamp((b - 4) / 2) * lab.length);
+    $('s1lab').textContent = lab.slice(0, n); $('s1lab').style.top = (1000 + wob * 0.5) + 'px';
+  }
+  // flood vertical b7 → b8
+  { const k = ease(seg(b, 7, 8)); const on = b >= 7 && b < 8.2;
+    show($('flood'), on); if (on) { const h = lerp(6, 1920, k); $('flood').style.top = (960 - h / 2) + 'px'; $('flood').style.height = h + 'px'; } }
+
+  // ---------- S2
+  if (show($('s2'), b >= 8 && b < 16)) {
+    applyVis($('kick'), vis(t, bt(8.5), null));
+    [...$('forge').querySelectorAll('.mask > span')].forEach((s, i) => {
+      const k = spring(t - bt(9 + i * 0.25), 22, 0.68); s.style.transform = `translateY(${(1 - k) * 105}%)`;
+    });
+    const wgt = [100, 200, 300, 400, 500, 600, 700, 800, 900][Math.floor(clamp((b - 11) / 1) * 8.99)];
+    $('club').style.fontWeight = wgt; $('club').style.opacity = b >= 10.75 ? 1 : 0;
+    applyVis($('s2sub'), vis(t, bt(12), null));
+    const zoom = 1 + 0.03 * seg(b, 8, 16);
+    $('s2').style.transform = `scale(${zoom})`;
+    $('dot').style.visibility = b < 14 ? 'visible' : 'hidden';
+  }
+  // point qui se détache et grossit
+  { const on = b >= 14 && b < 16.3; show($('blob'), on);
+    if (on) {
+      const dr = $('dot').getBoundingClientRect(), st = $('stage').getBoundingClientRect(), sc = st.width / 1080;
+      const x0 = (dr.left - st.left) / sc + 28, y0 = (dr.top - st.top) / sc + 28;
+      const k1 = spring(t - bt(14), 12, 0.7), k2 = ease(seg(b, 15, 16));
+      const x = lerp(x0, 540, k1), y = lerp(y0, 960 + 60 * Math.sin(k1 * Math.PI), k1);
+      const r = lerp(28, 46, k1) + k2 * 1150;
+      const el = $('blob'); el.style.left = (x - r) + 'px'; el.style.top = (y - r) + 'px'; el.style.width = el.style.height = 2 * r + 'px';
+    } }
+
+  // ---------- S3 triplet
+  if (show($('s3'), b >= 16 && b < 26)) {
+    const slot = b < 18 ? 1 : b < 20 ? 2 : b < 22 ? 3 : 4;
+    for (let i = 1; i <= 4; i++) show($('w' + i + 'bg'), i === slot);
+    const land = (el, b0, dx) => { const k = spring(t - bt(b0), 20, 0.62), e = clamp(k * 1.3);
+      el.style.transform = `translateX(${(1 - k) * dx}px) scale(${0.9 + 0.1 * k})`; el.style.filter = e < .98 ? `blur(${(1 - e) * 22}px)` : 'none'; el.style.opacity = e; };
+    land($('w1'), 16, -500); land($('w2'), 18, 500); land($('w3'), 20, -400);
+    $('pat').style.transform = `translateX(${-(t - bt(16)) * 160}px)`;
+    const dk = ease(seg(b, 22.1, 24.4));
+    $('w4').setAttribute('stroke-dashoffset', w4len * (1 - dk));
+    $('w4').setAttribute('fill', `rgba(200,255,46,${ease(seg(b, 24, 24.8))})`);
+  }
+  // barre-balayage b25 → b26
+  { const on = b >= 25 && b < 26.4; show($('wipe'), on);
+    if (on) { const k1 = ease(seg(b, 25, 25.6)), k2 = ease(seg(b, 25.6, 26.3));
+      const top = 1920 * (1 - k1), bot = 1920 * (1 - k2);
+      $('wipe').style.width = '1080px'; $('wipe').style.top = Math.min(top, bot) + 'px'; $('wipe').style.height = Math.max(0, bot === 1920 ? 1920 - top : bot - 0) + 'px';
+      if (k1 >= 1) { $('wipe').style.top = '0px'; $('wipe').style.height = (1920 * (1 - k2)) + 'px'; } } }
+
+  // ---------- S4
+  drawCubes(t);
+  { const on = b >= 27.5 && b < 36.5; show($('s4t'), on); if (on) applyVis($('s4t'), vis(t, bt(28), bt(35.6), .3)); }
+
+  // ---------- S5
+  if (show($('s5'), b >= 36.8 && b < 50.6)) {
+    const k = spring(t - bt(36.8), 11, 0.8);
+    const sc = lerp(0.04, 1, k), push = 1 + 0.04 * seg(b, 38, 50);
+    const ry = -16 + 8 * seg(b, 38, 50), rx = 10;
+    $('cardwrap').style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc * push})`;
+    $('cardwrap').style.opacity = clamp(k * 3);
+    $('g1').style.transform = `translate3d(34px,-40px,-90px)`; $('g2').style.transform = `translate3d(68px,-80px,-180px)`;
+    $('g1').style.opacity = .7 * clamp((b - 38) * 2); $('g2').style.opacity = .45 * clamp((b - 38.5) * 2);
+    // interrupteur (bords sur ressorts différents)
+    const tg = bt(41);
+    const L = lerp(8, 64, spring(t - tg, 16, 0.9)), Rr = lerp(68, 124, spring(t - tg, 32, 0.9));
+    $('knob').style.left = L + 'px'; $('knob').style.width = (Rr - L) + 'px';
+    $('tog').style.background = t > tg + 0.05 ? LIME : 'rgba(255,255,255,.16)';
+    // progression
+    const pr = ease(seg(b, 43.2, 46));
+    $('bar1').style.width = (pr * 100) + '%'; $('pct').textContent = Math.round(pr * 100) + '%';
+    const done = b >= 46;
+    $('btnt').textContent = done ? 'Réservé ✓' : (b >= 43.2 ? 'Réservation…' : 'Réserver');
+    const press = 1 - 0.06 * Math.exp(-(((t - bt(43)) / 0.06) ** 2));
+    const pop = done ? 1 + 0.05 * Math.sin(Math.min(1, (b - 46) * 3) * Math.PI) : 1;
+    $('btn').style.transform = `scale(${press * pop})`;
+    applyVis($('toast'), vis(t, bt(47), null), `translateX(${(1 - spring(t - bt(47), 18, .8)) * 300}px)`);
+    // curseur (position écran approx. des cibles)
+    const cxk = kf([[bt(38), 1000], [bt(40.4), 840], [bt(41.6), 840], [bt(42.6), 560], [bt(46), 560], [bt(48.5), 1100]]);
+    const cyk = kf([[bt(38), 1820], [bt(40.4), 960], [bt(41.6), 960], [bt(42.6), 1260], [bt(46), 1260], [bt(48.5), 1700]]);
+    const pr2 = (t > bt(40.9) && t < bt(41.15)) || (t > bt(42.9) && t < bt(43.15)) ? 0.84 : 1;
+    $('cur').style.transform = `translate(${cxk(t)}px,${cyk(t)}px) scale(${pr2})`;
+    $('cur').style.opacity = clamp((b - 38.2) * 3);
+  }
+  // le bouton inonde l'écran b49.5 → b50.5
+  { const on = b >= 49.4 && b < 50.6; show($('flood2'), on);
+    if (on) { const k = ease(seg(b, 49.4, 50.4)); const r = lerp(40, 1200, k); const el = $('flood2');
+      el.style.left = (540 - r) + 'px'; el.style.top = (1250 - r) + 'px'; el.style.width = el.style.height = 2 * r + 'px'; } }
+
+  // ---------- S6
+  if (show($('s6'), b >= 50 && b < 57)) {
+    applyVis($('s6k'), vis(t, bt(50.3), null));
+    WORDS.forEach((w, i) => { const k = spring(t - bt(51 + i), 24, 0.6), el = $('lw' + i);
+      el.style.opacity = clamp(k * 2); el.style.transform = `translateY(${(1 - k) * -140}px) scale(${1.25 - 0.25 * k})`; el.style.filter = k < .9 ? `blur(${(1 - k) * 16}px)` : 'none'; });
+    // le citron se resserre en point b56 → b57.2 (masque circulaire)
+    const k = ease(seg(b, 56, 57.2)), r = lerp(1200, 0, k);
+    $('stage').style.background = b >= 56 ? '#0B0B10' : LIME;
+    $('s6').style.background = 'transparent';
+    $('s6').style.clipPath = b >= 56 ? `circle(${r}px at 540px 960px)` : 'none';
+    if (b >= 56) $('s6').style.background = LIME;
+  }
+  { const on = b >= 56.8 && b < 59; show($('ring'), on);
+    if (on) { const k = seg(b, 57, 58.6), r = lerp(14, 220, eo(k)); const el = $('ring');
+      el.style.left = (540 - r) + 'px'; el.style.top = (960 - r) + 'px'; el.style.width = el.style.height = 2 * r + 'px'; el.style.opacity = 1 - k; } }
+
+  // ---------- S8
+  if (show($('s8'), b >= 57.6)) {
+    const k = spring(t - bt(58), 16, 0.7);
+    $('endname').style.opacity = clamp(k * 2); $('endname').style.transform = `scale(${1.15 - 0.15 * k})`; $('endname').style.filter = k < .95 ? `blur(${(1 - k) * 14}px)` : 'none';
+    $('enddot').style.transform = `scale(${spring(t - bt(57.6), 14, 0.6)})`;
+    applyVis($('endtag'), vis(t, bt(59), null));
+    $('rule').style.width = (600 * ease(seg(b, 59.5, 61))) + 'px';
+    const n = Math.floor(clamp((b - 60) / 2.4) * ENDTXT.length);
+    $('endtype').textContent = ENDTXT.slice(0, n) + (b > 60 && Math.floor(b * 2) % 2 ? '▍' : ' ');
+  }
+
+  // ---------- HUD
+  const si = SCENES.findIndex(([a, z]) => b >= a && b < z);
+  const light = (b >= 8 && b < 16) || (b >= 18 && b < 20) || (b >= 50 && b < 56);
+  $('hud').style.color = light ? '#0B0B10' : '#F4F4F0';
+  $('hsc').textContent = `SCÈNE ${String(si + 1).padStart(2, '0')} / 08`;
+  $('hlab').textContent = SCENES[Math.max(0, si)][2];
+  const fr = Math.floor(t * 30); $('htc').textContent = `00:${String(Math.floor(t)).padStart(2, '0')}:${String(fr % 30).padStart(2, '0')}`;
+  $('rec').style.opacity = Math.floor(b) % 2 ? .3 : 1;
+  $('grain').style.backgroundImage = `url(${GRAIN[Math.floor(t * 24) % GRAIN.length]})`;
+}
+window.seek = seek;
+
+window.buildAudio = async ctx => {
+  const S = Synth(ctx), M = S.music;
+  const at = b => b * B;
+  // grille : La mineur — Am F C G (2 mesures chacun)
+  const roots = [45, 41, 48, 43];  // A2 F2 C3 G2
+  const chords = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
+  for (let bar = 0; bar < 16; bar++) {
+    const b0 = bar * 4, ci = Math.floor(bar / 2) % 4;
+    const silent = b0 >= 56 && b0 < 58;
+    // intro : pad + hats clairsemés
+    if (bar < 2) { if (bar === 0) S.pad(at(0), chords[0].map(NOTE), at(8), 0.05, M, 900); for (let k = 0; k < 4; k++) S.hat(at(b0 + k + 0.5), 0.05); continue; }
+    if (bar >= 14) { // fin
+      if (bar === 14) S.pad(at(58), chords[0].map(NOTE), at(6), 0.07, M, 1400);
+      if (b0 === 56) continue;
+    }
+    for (let k = 0; k < 4; k++) {
+      const bb = b0 + k; if (bb >= 56 && bb < 58) continue; if (bb >= 60) continue;
+      S.kick(at(bb), 0.95);
+      if (bar >= 4 && (k === 1 || k === 3)) S.clap(at(bb), 0.42);
+      if (bar >= 4) { S.hat(at(bb + 0.5), 0.09); S.hat(at(bb + 0.25), 0.04); S.hat(at(bb + 0.75), 0.04); }
+      S.bass(at(bb + 0.5), NOTE(roots[ci]), B * 0.45, 0.32);
+      if (bar >= 6 && bar < 14 && k % 2 === 0) S.pluck(at(bb + 0.75), NOTE(chords[ci][(bar + k) % 3] + 12), 0.06, M, k ? .3 : -.3);
+    }
+    if (bar >= 2 && bar < 14 && bar % 2 === 0) S.pad(at(b0), chords[ci].map(NOTE), at(8), 0.035, M, 1600);
+  }
+  // effets sur la timeline
+  S.riser(at(4), at(8), 0.25); S.impact(at(8), 0.8);
+  for (let i = 0; i < 5; i++) S.blip(at(9 + i * 0.25), NOTE(69 + [0, 3, 5, 7, 10][i] + 12), 0.08);
+  S.whoosh(at(14), 0.5, 0.28); S.riser(at(14), at(16), 0.18); S.impact(at(16), 0.7);
+  [16, 18, 20].forEach((bb, i) => { S.whoosh(at(bb) - 0.12, 0.2, 0.18, S.sfx, i % 2 ? .4 : -.4); S.blip(at(bb), NOTE(76 + i * 2), 0.1); });
+  for (let i = 0; i < 10; i++) S.key(at(22.2 + i * 0.22), 0.05);
+  S.whoosh(at(25), 0.6, 0.3); S.thump(at(26), 0.4);
+  S.whoosh(at(36), 0.8, 0.26); S.thump(at(38), 0.35);
+  S.click(at(41), 0.25); S.blip(at(41.05), 1500, 0.06);
+  S.click(at(43), 0.28);
+  for (let i = 0; i < 11; i++) S.blip(at(43.2 + i * 0.25), 700 + i * 90, 0.04);
+  S.chime(at(46), NOTE(81), 0.12); S.chime(at(46.02), NOTE(88), 0.06);
+  S.whoosh(at(47) - 0.1, 0.3, 0.16, S.sfx, 0.5); S.blip(at(47.1), 1800, 0.05);
+  S.whoosh(at(49.4), 0.5, 0.3); S.impact(at(50), 0.75);
+  for (let i = 0; i < 5; i++) S.thump(at(51 + i), 0.45);
+  S.riser(at(56), at(58), 0.3); S.impact(at(58), 0.9); S.chime(at(58), NOTE(69), 0.12, S.sfx, 3);
+  for (let i = 0; i < ENDTXT.length; i++) S.key(at(60) + i * (at(2.4) / ENDTXT.length), 0.05);
+};
+startPreview();
+</script>
+</body>
+</html>
