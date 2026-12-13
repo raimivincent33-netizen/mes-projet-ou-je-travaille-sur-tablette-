@@ -1,0 +1,10 @@
+test/
+test2/
+frames/
+out/
+*.blend
+*.blend1
+render.log
+post/node_modules
+post/card_*.png
+post/music.wav
