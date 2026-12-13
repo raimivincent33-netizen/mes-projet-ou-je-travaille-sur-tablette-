@@ -45,3 +45,15 @@ export const FORGE_PARTICULES: Animation3DProps = {
   fps: 30,
   scenes: [{ effet: "particules", duree: 6.5625, transition: "coupe", options: { texte: "FORGE CLUB" } }],
 };
+
+// Salle 3D (gym-salle3d) : ouverture en tunnel SANS téléphone, puis la fin au clavier.
+// Le milieu (la salle modélisée en 3D) est rendu à part puis monté entre les deux.
+export const FORGE_SALLE3D: Animation3DProps = {
+  theme: THEME_FORGE,
+  format: "vertical",
+  dureeTotale: 7.5,
+  scenes: [
+    { effet: "tunnel", duree: 3.5, transition: "coupe", options: { telephone: false, mots: ["Lève.", "Sue.", "Recommence."] } },
+    { effet: "fin", duree: 4 },
+  ],
+};

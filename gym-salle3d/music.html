@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<script src="../gym-v2/lib.js"></script>
+<script>
+// Bande-son 35 s : tunnel (0-3.5), salle 3D (3.5-31, plans à +3.5 s), fin clavier (31-35).
+window.VIDEO = { w: 2, h: 2, duration: 35, fps: 1 };
+window.buildAudio = async ctx => {
+  const S = Synth(ctx), Mu = S.music, B = 60 / 112, at = b => b * B, O = 3.5;
+  const roots = [40, 36, 43, 38], chords = [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]];
+  // tunnel : montée
+  S.riser(0, 3.5, 0.22); S.whoosh(0.3, 2.8, 0.2, S.sfx, 0); S.pad(0, chords[0].map(NOTE), 3.6, 0.04, Mu, 900);
+  for (let i = 0; i < 8; i++) S.hat(0.4 + i * 0.4, 0.04);
+  S.impact(O, 0.8);                                         // flash blanc -> salle
+  const N = Math.floor((31 - O) / B);
+  for (let bb = 0; bb < N; bb++) {
+    const tt = O + at(bb), ci = Math.floor(bb / 8) % 4, k = bb % 4;
+    if (bb < 4) { S.pad(tt, chords[0].map(NOTE), B, 0.03, Mu, 700); continue; }
+    S.kick(tt, 0.85);
+    if (k === 1 || k === 3) S.clap(tt, 0.3);
+    S.hat(O + at(bb + 0.5), 0.07);
+    S.bass(O + at(bb + 0.5), NOTE(roots[ci]), B * 0.45, 0.28);
+    if (bb % 8 === 0) S.pad(tt, chords[ci].map(NOTE), at(8), 0.03, Mu, 1400);
+    if (bb >= 16 && k % 2 === 0) S.pluck(O + at(bb + 0.75), NOTE(chords[ci][(bb + k) % 3] + 12), 0.045, Mu, k ? .3 : -.3);
+  }
+  S.thump(O + 4.4, 0.4); S.chime(O + 4.42, NOTE(76), 0.05, S.sfx, 1.4);      // le disque se pose
+  for (const [a, b] of [[5.0, 6.4], [11.6, 13.0], [17.4, 18.6], [22.4, 23.6]]) S.whoosh(O + a - 0.1, b - a + 0.2, 0.16, S.sfx, -0.4);   // vols
+  for (let i = 0; i < 5; i++) S.thump(O + 7.2 + i * 0.16, 0.2);              // FORCE se lève
+  S.chime(O + 13.8, NOTE(83), 0.05, S.sfx, 1.6);
+  S.riser(O + 18.4, O + 20.7, 0.2); S.impact(O + 20.7, 0.7);                 // la barre monte
+  for (let i = 0; i < 11; i++) S.key(O + 19.6 + i * 0.045, 0.05);
+  for (let i = 0; i < 5; i++) S.thump(O + 24.5 + i * 0.09, 0.28);            // lettres du logo
+  for (let i = 0; i < 4; i++) S.click(O + 25.5 + i * 0.1, 0.16);
+  S.impact(31, 0.6);                                                          // fin clavier
+  S.pad(31, [40, 47, 52, 59, 64].map(NOTE), 4, 0.06, Mu, 1300);
+  for (let i = 0; i < 18; i++) S.key(31.9 + i * 0.07, 0.05);
+  S.chime(33.4, NOTE(76), 0.06, S.sfx, 2);
+};
+</script></body></html>
