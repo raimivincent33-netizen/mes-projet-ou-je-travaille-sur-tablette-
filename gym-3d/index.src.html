@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FORGE CLUB 3D: caméra qui suit, fouets gauche / droite</title>
+<style>
+/*FONTS*/
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { background:#000; overflow:hidden; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:#08090c; color:#F4F4F0; font-family:"Inter Display","Inter",sans-serif; }
+#gl, #gl canvas { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+.a { position:absolute; left:0; right:0; text-align:center; white-space:nowrap; will-change:transform; }
+.serif { font-family:"Instrument Serif",serif; font-style:italic; font-weight:400; }
+.black { font-weight:900; letter-spacing:-0.045em; line-height:.9; }
+.mono { font-family:"JetBrains Mono","DejaVu Sans Mono",monospace; letter-spacing:.14em; }
+.lime { color:#C8FF2E; }
+.sh { text-shadow:0 6px 40px rgba(0,0,0,.65); }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 46%, transparent 50%, rgba(0,0,0,.55) 100%); pointer-events:none; }
+#grain { position:absolute; inset:0; opacity:.06; mix-blend-mode:overlay; pointer-events:none; background-size:256px 256px; }
+#hud { position:absolute; inset:0; pointer-events:none; font-size:22px; color:#fff; }
+.br { position:absolute; width:54px; height:54px; border-color:#fff; border-style:solid; }
+#rec { display:inline-block; width:14px; height:14px; border-radius:50%; background:#FF3B30; margin-right:12px; vertical-align:1px; }
+#fade { position:absolute; inset:0; background:#000; pointer-events:none; }
+#t4b span { display:inline-block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+  <div id="gl"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+
+  <div id="t1" class="a sh" style="top:250px"><div class="serif" style="font-size:96px">Ici,</div><div class="black" style="font-size:168px">on <span class="lime">forge.</span></div></div>
+  <div id="t2" class="a sh" style="top:1460px"><div class="serif" style="font-size:84px">La force se construit</div><div class="mono" style="font-size:30px;margin-top:22px;opacity:.85">UNE RÉPÉTITION APRÈS L'AUTRE</div></div>
+  <div id="t3" class="a sh" style="top:220px"><div class="serif" style="font-size:90px">Chaque goutte</div><div class="black" style="font-size:150px">compte<span class="lime">.</span></div></div>
+  <div id="t4" class="a sh" style="top:1400px"><div class="serif" style="font-size:84px">Et surtout, de la</div><div id="t4b" class="black" style="font-size:122px"><span>D</span><span>I</span><span>S</span><span>C</span><span>I</span><span>P</span><span>L</span><span>I</span><span>N</span><span>E</span><span class="lime">.</span></div></div>
+  <div id="t5" class="a sh" style="top:1330px"><div class="serif" style="font-size:92px">Ta salle.</div><div class="black" style="font-size:120px">Ton <span class="lime">rythme.</span></div></div>
+  <div id="t6" class="a mono" style="top:1640px;font-size:30px;opacity:.9">VIENS FORGER · FORGE CLUB</div>
+
+  <div id="hud">
+    <div class="br" style="left:44px;top:44px;border-width:3px 0 0 3px"></div>
+    <div class="br" style="right:44px;top:44px;border-width:3px 3px 0 0"></div>
+    <div class="br" style="left:44px;bottom:44px;border-width:0 0 3px 3px"></div>
+    <div class="br" style="right:44px;bottom:44px;border-width:0 3px 3px 0"></div>
+    <div class="mono" style="position:absolute;left:80px;top:72px"><span id="rec"></span>FORGE CLUB</div>
+    <div class="mono" id="lab" style="position:absolute;right:80px;top:72px"></div>
+    <div class="mono" id="tc" style="position:absolute;left:80px;bottom:72px"></div>
+    <div class="mono" style="position:absolute;right:80px;bottom:72px">AgX · 35MM</div>
+  </div>
+  <div id="fade"></div>
+</div>
+<!--LIB-->
+<script>$('grain').style.backgroundImage = `url(${makeGrain()})`;</script>
+<script>
+/*SCENE*/
+</script>
+</body>
+</html>
