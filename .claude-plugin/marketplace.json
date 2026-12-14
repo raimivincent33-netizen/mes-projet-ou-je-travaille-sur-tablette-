@@ -1,0 +1,16 @@
+{
+  "name": "earshot-marketplace",
+  "owner": {
+    "name": "raimivincent33-netizen"
+  },
+  "plugins": [
+    {
+      "name": "earshot",
+      "source": {
+        "source": "github",
+        "repo": "OlegTheSnowman/earshot"
+      },
+      "description": "Hear what Claude Code is doing: a sound per event (by OlegTheSnowman)."
+    }
+  ]
+}
