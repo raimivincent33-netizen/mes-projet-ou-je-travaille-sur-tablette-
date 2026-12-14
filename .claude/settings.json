@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "earshot-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "raimivincent33-netizen/mes-projet-ou-je-travaille-sur-tablette-"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "earshot@earshot-marketplace": true
+  }
+}
